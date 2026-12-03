@@ -1801,14 +1801,14 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const Q = new URLSearchParams(location.search), RAW = Q.get('skin') === '0';   // ?skin=0 shows the old finish, for comparison
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = RAW ? 1.1 : 0.9;
+renderer.toneMappingExposure = RAW ? 1.1 : 0.95;
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-const key = new THREE.DirectionalLight(RAW ? 0xffffff : 0xfff1e6, RAW ? 1.6 : 3.0); key.position.set(RAW ? 0.5 : -1.6, RAW ? 3 : 4.2, RAW ? 4 : 5.5); scene.add(key);
+const key = new THREE.DirectionalLight(RAW ? 0xffffff : 0xfff1e6, RAW ? 1.6 : 3.9); key.position.set(RAW ? 0.5 : -1.6, RAW ? 3 : 4.2, RAW ? 4 : 5.5); scene.add(key);
 if (!RAW) {
   // soft studio light: a warm key from the upper left, a cool sky fill, and a faint rim from behind that outlines both hands
-  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0xf3d2bd, 0.22));
-  const rim = new THREE.DirectionalLight(0xfff6f0, 1.1); rim.position.set(0, 2.5, -5); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0xf3d2bd, 0.06));
+  const rim = new THREE.DirectionalLight(0xfff6f0, 1.6); rim.position.set(0, 2.5, -5); scene.add(rim);
 }
 const warm = new THREE.PointLight(0xffc49a, 0, 6, 2); warm.position.set(0, 0.2, 1.2); scene.add(warm);
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50); camera.position.z = 10;
@@ -1841,26 +1841,60 @@ function detailTexture() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t;
 }
 const DETAIL = RAW ? null : detailTexture();
+/* a bake made once from this exact model (lab/bake.html): per vertex, how hidden the point is from the open sky (R)
+   and how thin the flesh is beneath it (G). It gives the creases between fingers their shade and lets thin edges
+   glow warm when lit from behind. Without it (missing file, other model) the skin still renders, just flatter. */
+const BAKE = RAW ? Promise.resolve(null) : fetch('intro/hand-bake.bin').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+const SKIN = {   // shared by both hands
+  uDetail: { value: DETAIL }, uDetailRepeat: { value: 26 }, uDetailStrength: { value: 0.32 },
+  uWrap: { value: 0.55 }, uScatter: { value: new THREE.Color(0.45, 0.15, 0.08) },
+  uHasBake: { value: 0 }, uCrease: { value: new THREE.Color(0.52, 0.34, 0.31) }, uFlush: { value: new THREE.Color(0.99, 0.94, 0.98) },
+  uDirectOcc: { value: 0.78 }, uTrans: { value: new THREE.Color(0.4, 0.15, 0.09) }, uGrain: { value: 0.016 }, uSat: { value: 0.88 }
+};
 function skinFrom(m) {
   const s = new THREE.MeshPhysicalMaterial({
     map: m.map, normalMap: m.normalMap, normalScale: new THREE.Vector2(1.15, 1.15), roughnessMap: m.roughnessMap,
     roughness: 0.95, metalness: 0, color: new THREE.Color(0.84, 0.91, 1),
     specularIntensity: 0.45, specularColor: new THREE.Color(0xfff1e8),
     sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffc9b0),
-    clearcoat: 0.05, clearcoatRoughness: 0.5, envMapIntensity: 0.7
+    clearcoat: 0.16, clearcoatRoughness: 0.4, envMapIntensity: 0.3
   });
   s.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uDetail: { value: DETAIL }, uDetailRepeat: { value: 26 }, uDetailStrength: { value: 0.32 }, uWrap: { value: 0.55 }, uScatter: { value: new THREE.Color(0.45, 0.15, 0.08) } });
-    sh.fragmentShader = 'uniform sampler2D uDetail; uniform float uDetailRepeat, uDetailStrength, uWrap; uniform vec3 uScatter;\n' + sh.fragmentShader;
+    Object.assign(sh.uniforms, SKIN);
+    sh.vertexShader = 'attribute vec2 aBake; varying vec2 vBake;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvBake = aBake;');
+    sh.fragmentShader = 'uniform sampler2D uDetail; uniform float uDetailRepeat, uDetailStrength, uWrap, uHasBake, uDirectOcc, uGrain, uSat; uniform vec3 uScatter, uCrease, uFlush, uTrans; varying vec2 vBake;\n' + sh.fragmentShader;
     const chunk = THREE.ShaderChunk.lights_physical_pars_fragment, hook = 'vec3 irradiance = dotNL * directLight.color;';
-    if (chunk.includes(hook)) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk.replace(hook, hook +
+    if (chunk.includes(hook)) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk
+      .replace('vec3 ccIrradiance = dotNLcc * directLight.color;', 'vec3 ccIrradiance = dotNLcc * directLight.color * bakeOcc;').replace(hook,
+      // no shadow maps (they blotch the curled fingers): the bake darkens direct light down in the creases instead
+      'float bakeOcc = mix( 1.0, mix( 1.0 - uDirectOcc, 1.0, smoothstep( 0.25, 0.95, vBake.x ) ), uHasBake );\n\t' + hook + '\n\tirradiance *= bakeOcc;' +
       '\n\tfloat wrapNL = saturate( ( dot( geometryNormal, directLight.direction ) + uWrap ) / ( 1.0 + uWrap ) );' +
-      '\n\treflectedLight.directDiffuse += max( wrapNL - dotNL, 0.0 ) * uScatter * directLight.color * BRDF_Lambert( material.diffuseColor );'));
+      '\n\treflectedLight.directDiffuse += bakeOcc * max( wrapNL - dotNL, 0.0 ) * uScatter * directLight.color * BRDF_Lambert( material.diffuseColor );' +
+      // light passing through thin flesh toward the eye: the warm glow on finger edges against the rim light
+      '\n\tvec3 transL = normalize( directLight.direction + geometryNormal * 0.4 );' +
+      '\n\tfloat transT = pow( saturate( dot( geometryViewDir, - transL ) ), 3.0 ) * ( 0.06 + 0.94 * vBake.y * uHasBake );' +
+      '\n\treflectedLight.directDiffuse += transT * uTrans * directLight.color * material.diffuseColor;'));
+    // creases a shade darker and redder, thin parts (fingertips, knuckle edges) a touch pinker
+    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' +
+      '\tfloat skAO = mix( 1.0, vBake.x, uHasBake ), skThin = vBake.y * uHasBake;\n' +
+      '\tfloat skNail = smoothstep( 0.5, 0.65, diffuseColor.b / max( diffuseColor.r, 1e-3 ) ) * mix( 1.0, smoothstep( 0.25, 0.55, skThin ), uHasBake );\n' +
+      // the model paints its fingers a strong orange: pull them back toward the tone of the back of the hand
+      '\tdiffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ), diffuseColor.rgb, uSat - 0.14 * smoothstep( 0.3, 0.85, skThin ) );\n' +
+      '\tdiffuseColor.rgb *= mix( uCrease, vec3( 1.0 ), smoothstep( 0.2, 0.97, skAO ) );\n' +
+      '\tdiffuseColor.rgb *= mix( vec3( 1.0 ), uFlush, smoothstep( 0.3, 0.85, skThin ) );');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', '#include <aomap_fragment>\n' +
+      '\treflectedLight.indirectDiffuse *= skAO; reflectedLight.indirectSpecular *= skAO * skAO;');
+    // a whisper of film grain, so the skin reads as photographed rather than rendered
+    sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' +
+      '\tgl_FragColor.rgb += ( fract( sin( dot( gl_FragCoord.xy, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ) - 0.5 ) * uGrain;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' +
       '\t{ vec3 dN = texture2D( uDetail, vNormalMapUv * uDetailRepeat ).xyz * 2.0 - 1.0; mat3 tbnD = getTangentFrame( - vViewPosition, normal, vNormalMapUv );' +
-      '\t  normal = normalize( normal + tbnD * vec3( dN.xy * uDetailStrength, 0.0 ) ); }');
+      '\t  normal = normalize( normal + tbnD * vec3( dN.xy * uDetailStrength * ( 1.0 - skNail ), 0.0 ) ); }');
     sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' +
-      '\troughnessFactor = clamp( roughnessFactor * 0.9 + 0.06 + ( texture2D( uDetail, vNormalMapUv * uDetailRepeat ).z - 0.9 ) * 0.4, 0.35, 0.75 );');
+      '\troughnessFactor = clamp( roughnessFactor * 0.9 + 0.06 + ( texture2D( uDetail, vNormalMapUv * uDetailRepeat ).z - 0.9 ) * 0.4, 0.35, 0.75 );\n\troughnessFactor = mix( roughnessFactor, 0.24, skNail );');
+    // nails: glossy, with their own sharp highlight
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n' +
+      '\tmaterial.clearcoat = mix( material.clearcoat, 0.9, skNail ); material.clearcoatRoughness = mix( material.clearcoatRoughness, 0.1, skNail );');
   };
   return s;
 }
@@ -1914,14 +1948,20 @@ function frame() {
 requestAnimationFrame(frame);
 const loader = new GLTFLoader();
 // one download, two hands: the second is a copy of the first, mirrored
-loader.loadAsync(HAND)
-  .then(g => {
+Promise.all([loader.loadAsync(HAND), BAKE])
+  .then(([g, bake]) => {
     if (document.documentElement.classList.contains('no3d')) return;     // too late: the still picture is already up
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      const n = o.geometry.attributes.position.count, ok = bake && bake.byteLength === n * 2;
+      o.geometry.setAttribute('aBake', new THREE.BufferAttribute(ok ? new Uint8Array(bake) : new Uint8Array(n * 2), 2, true));
+      SKIN.uHasBake.value = ok ? 1 : 0;
+    });
     HANDS.forEach((cfg, i) => { const one = i === 0 ? g : { scene: cloneSkinned(g.scene) }; const rig = buildRig(one, cfg); rigs.push(rig); scene.add(rig); });
     window.__introReady = true; canvas.classList.add('ready'); clock.start(); started = true;
   })
   .catch(err => { console.warn('3D hands unavailable', err); fail('model-error'); });
-window.__hands = { rigs, view };
+window.__hands = { rigs, view, skin: SKIN, gl: renderer };
 </script>
 </body>
 </html>
