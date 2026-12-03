@@ -1335,7 +1335,40 @@ const Tour = (() => {
   new ResizeObserver(size).observe(cv);
   const url = i => base + '/' + String(i + 1).padStart(4, '0') + '.webp';
   /* the network side: compressed bytes only */
-  const load = i => { state[i] = 1; return fetch(url(i)).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { blobs[i] = b; state[i] = 2; loaded++; pump(); }, () => { state[i] = 0; }); };
+  const put = (i, b) => { if (state[i] === 2) return; blobs[i] = b; state[i] = 2; loaded++; pump(); };
+  const load = i => { state[i] = 1; return fetch(url(i)).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { put(i, b); return true; }, () => { state[i] = 0; return false; }); };
+  /* Every request to the host costs about a quarter of a second whatever its size, so 181 small files come down far slower
+     than the same bytes in a dozen. The frames are also published in packs (src2/pack-frames.py): a count, a table of
+     (frame, length), then the frames back to back. A pack is read as it streams, so its first frames are usable at once.
+     Data saver wants every fourth frame only, so it keeps to single files; so does any pack that fails. */
+  const PK = small ? 16 : 12, PACKS = save ? 0 : Math.ceil(WANT.length / PK), pstate = new Uint8Array(PACKS || 1);
+  const packOf = i => Math.floor(pos[i] / PK);
+  const packed = i => PACKS > 0 && pstate[packOf(i)] === 0;
+  async function loadPack(p) {
+    pstate[p] = 1;
+    const mine = []; for (let n = p * PK; n < Math.min(WANT.length, (p + 1) * PK); n++) { const i = WANT[n]; if (!state[i]) { state[i] = 1; mine.push(i); } }
+    try {
+      const r = await fetch(base + '/p-' + String(p).padStart(2, '0') + '.bin'); if (!r.ok) throw 0;
+      let buf = new Uint8Array(0), table = null, k = 0;
+      const feed = chunk => {
+        const nb = new Uint8Array(buf.length + chunk.length); nb.set(buf); nb.set(chunk, buf.length); buf = nb;
+        let off = 0;
+        if (!table) {
+          if (buf.length < 4) return; const dv = new DataView(buf.buffer), n = dv.getUint32(0, true);
+          if (n > PK || buf.length < 4 + n * 8) { if (n > PK) throw 0; return; }
+          table = []; for (let j = 0; j < n; j++) table.push([dv.getUint32(4 + j * 8, true), dv.getUint32(8 + j * 8, true)]);
+          off = 4 + n * 8;
+        }
+        while (k < table.length && buf.length - off >= table[k][1]) { const [i, len] = table[k++]; if (i < TOTAL) put(i, new Blob([buf.slice(off, off + len)], { type: 'image/webp' })); off += len; }
+        if (off) buf = buf.slice(off);
+      };
+      const rd = r.body && r.body.getReader ? r.body.getReader() : null;
+      if (rd) for (;;) { const { done, value } = await rd.read(); if (done) break; feed(value); }
+      else feed(new Uint8Array(await r.arrayBuffer()));
+      if (!table || k < table.length) throw 0;
+      pstate[p] = 2; return true;
+    } catch (e) { pstate[p] = 3; mine.forEach(i => { if (state[i] === 1) state[i] = 0; }); return false; }
+  }
   /* the decode side: keep the frames just ahead of the camera (in the direction it is moving) ready, drop the rest */
   let keepA = -1, keepB = -1;                             // the nearest downloaded frames on each side of the camera are always kept open
   const inWin = n => (n >= (dir > 0 ? wcur - BEHIND : wcur - AHEAD) && n <= (dir > 0 ? wcur + AHEAD : wcur + BEHIND)) || n === keepA || n === keepB;
@@ -1378,12 +1411,12 @@ const Tour = (() => {
   async function start() {
     if (started) return; started = true; size();
     await load(0);
-    const workers = small || slow ? 3 : 6;
+    const workers = save ? 3 : 4;
     for (let n = 0; n < workers; n++) (async () => {
       for (;;) {
         const i = next();
         if (i < 0) { if (WANT.every(k => state[k] >= 2)) return; await wait(300); continue; }
-        await load(i);
+        if (!await (packed(i) ? loadPack(packOf(i)) : load(i))) await wait(600);
       }
     })();
   }
