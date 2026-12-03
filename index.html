@@ -856,6 +856,18 @@ details.fp-msg[open] summary::before{transform:rotate(45deg)}
 }
 @media (min-width:821px){.v-dots{display:none}}
 
+/* phones: nothing is blurred live. A blur over a moving picture has to be worked out again on every frame, and that is
+   what cheap phones cannot keep up with. Bars are solid, and the ring behind the hands is a picture blurred beforehand. */
+@media (max-width:900px){
+  .gh{background:rgba(251,248,242,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mbar{background:#fbf8f2;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .tr-skip{background:rgba(18,16,13,.8);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .sf-orb::before{inset:-12.5%;border-radius:0;background:url(intro/orb.webp) center/100% 100% no-repeat;-webkit-mask:none;mask:none;filter:none;will-change:transform}
+  .sf-orb::after{filter:none;will-change:transform,opacity}
+  .v-stage.meet .v-m:not(.hi) img{filter:none}
+  .v-m{will-change:transform}
+}
+
 </style>
 </head>
 <body>
@@ -1165,14 +1177,17 @@ const Intro = (() => {
   $('#sfSkip').addEventListener('click', () => { glide(end(), .6); });
   /* the 3D hands are a bonus: no WebGL, a failed library, a model that never arrives, all fall back to a still picture */
   const has3D = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
-  function fallback(why) {
-    if (html.classList.contains('no3d') || window.__introReady) return;
+  function fallback(why, force) {
+    if (html.classList.contains('no3d') || (window.__introReady && !force)) return;
     html.classList.add('no3d'); still.src = 'intro/hands.webp'; still.hidden = false; canvas.classList.remove('ready');
     window.__introWhy = why || 'timeout';
   }
   window.__introFail = fallback;
-  const slow = (() => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))); })();
-  if (!has3D) fallback('no-webgl'); else if (slow) fallback('slow-connection');
+  // the browser's guess of the connection is often wrong ("3g" on good wifi), so only data saver and a 2g link skip the 3D;
+  // a model that really is slow to arrive still falls back to the picture by the timeout below
+  const slow = (() => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g/.test(c.effectiveType || ''))); })();
+  const weak = (navigator.deviceMemory || 8) <= 2;        // the cheapest phones get the still picture: it never stalls
+  if (!has3D) fallback('no-webgl'); else if (slow) fallback('slow-connection'); else if (weak) fallback('low-memory');
   else {
     setTimeout(() => fallback('timeout'), 9000);
     // the 3D module only starts when it has a chance; if the library itself fails to load, the timeout above shows the still
@@ -1247,8 +1262,10 @@ const Tour = (() => {
   sec.style.setProperty('--tr-screens', (END + 1 + INTRO).toFixed(2));
   const small = matchMedia('(orientation: portrait) and (max-width: 900px)').matches;
   const base = small ? 'tour/mobile' : 'tour/desktop';
-  const conn = navigator.connection || {}, slow = !!(conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || ''));
-  const TOTAL = 360, FPS = 24, STRIDE = slow ? 4 : small ? 2 : 1;      // phones get every second frame, slow links every fourth
+  const conn = navigator.connection || {}, save = !!conn.saveData, slow = save || /(^|-)2g|3g/.test(conn.effectiveType || '');
+  // phones get every second frame; data saver every fourth. A slow link still gets them all, the coarse ones first:
+  // the film dissolves between the frames it has and sharpens as the rest come down, instead of stepping along at 6 a second
+  const TOTAL = 360, FPS = 24, STRIDE = save ? 4 : small ? 2 : 1, COARSE = small ? 2 : 4;
   /* Memory is what makes phones stall here: a decoded 720x1278 frame is 3.7 MB, so holding the whole film decoded is
      ~660 MB and the browser starts throwing frames away and decoding them again on the main thread mid-scroll.
      So the film is kept compressed (a few MB), and only a small window around the camera is decoded, off the main thread. */
@@ -1256,9 +1273,9 @@ const Tour = (() => {
   let asked = 0, drawn = -1, loaded = 0, started = false, dir = 1, wcur = 0;
   const WANT = []; for (let i = 0; i < TOTAL; i += STRIDE) WANT.push(i); if (WANT[WANT.length - 1] !== TOTAL - 1) WANT.push(TOTAL - 1);
   const pos = new Int16Array(TOTAL).fill(-1); WANT.forEach((i, n) => { pos[i] = n; });
-  const AHEAD = small ? 9 : 14, BEHIND = small ? 4 : 6, DECODERS = small ? 2 : 3;   // decoded frames kept, counted in film steps
+  const AHEAD = small ? 12 : 14, BEHIND = small ? 4 : 6, DECODERS = 3;   // decoded frames kept, counted in film steps
   const IB = typeof createImageBitmap === 'function';
-  const wpos = i => { let n = Math.min(WANT.length - 1, Math.floor(i / STRIDE)); while (n > 0 && WANT[n] > i) n--; while (n < WANT.length - 1 && WANT[n + 1] <= i) n++; return n; };
+  const wpos = i => { i += 1e-6; let n = Math.min(WANT.length - 1, Math.floor(i / STRIDE)); while (n > 0 && WANT[n] > i) n--; while (n < WANT.length - 1 && WANT[n + 1] <= i) n++; return n; };
 
   const targetAt = y => { if (y <= 0) return 0; for (let k = 1; k < STOPS.length; k++) { const [y1, t1] = STOPS[k]; if (y <= y1) { const [y0, t0] = STOPS[k - 1]; return t0 + (y - y0) / (y1 - y0) * (t1 - t0); } } return DUR; };
   const nearest = i => { let best = -1, bd = 1e9; dec.forEach((_, k) => { const d = Math.abs(k - i); if (d < bd) { bd = d; best = k; } }); return best; };
@@ -1267,20 +1284,51 @@ const Tour = (() => {
     const cw = cv.width, ch = cv.height, k = Math.max(cw / iw, ch / ih), w = iw * k, h = ih * k;
     ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
   }
-  let shownFrame = -1;
+  let shownFrame = -1, fadeK = -1, fadeN = 0;
   function show(i) {
     asked = i = clamp(i, 0, TOTAL - 1);
+    if (fadeK >= 0) {                                    // a dissolve in three steps is running: finish it first
+      if (dec.has(fadeK)) { fadeN++; ctx.globalAlpha = fadeN === 1 ? .4 : fadeN === 2 ? .6 : 1; cover(dec.get(fadeK)); ctx.globalAlpha = 1; if (fadeN < 3) return; drawn = shownFrame = fadeK; }
+      fadeK = -1; return;
+    }
     const n = wpos(i), a = WANT[n], b = WANT[n + 1];
-    const fr = b > a ? (i - a) / (b - a) : 0;
-    const k = dec.has(a) ? a : nearest(i); if (k < 0) return;
-    const mix = k === a && b === a + 1 && fr > .02 && dec.has(b), key = mix ? a + Math.round(fr * 16) / 16 : k;
+    let k = a, k2 = -1, fr = 0;
+    if (dec.has(a)) { if (b === a + 1 && dec.has(b) && i - a > .02) { k2 = b; fr = i - a; } }      // every frame is here (big screens): neighbours blend
+    else {
+      // the frame for this moment has not come down yet: a slow dissolve between the nearest ones on each side, so the picture keeps moving
+      let lo = -1, hi = -1; dec.forEach((_, f) => { if (f <= i) { if (f > lo) lo = f; } else if (hi < 0 || f < hi) hi = f; });
+      if (lo < 0 && hi < 0) return;
+      if (lo >= 0 && hi >= 0) { k = lo; k2 = hi; fr = (i - lo) / (hi - lo); } else k = lo >= 0 ? lo : hi;
+    }
+    const key = k2 < 0 ? k : k + k2 / 1000 + Math.round(fr * 16) / 16e4;
     if (key === drawn) return;
-    cover(dec.get(k)); if (mix) { ctx.globalAlpha = fr; cover(dec.get(b)); ctx.globalAlpha = 1; }
+    // one frame straight to another that is not its neighbour: never a hard cut, a short dissolve
+    if (k2 < 0 && drawn >= 0 && shownFrame >= 0 && !RM && Math.abs(pos[k] - pos[shownFrame]) > 1) { fadeK = k; fadeN = 0; return show(i); }
+    cover(dec.get(k)); if (k2 >= 0) { ctx.globalAlpha = fr; cover(dec.get(k2)); ctx.globalAlpha = 1; }
     drawn = key; shownFrame = k;
     if (!sec.classList.contains('live')) sec.classList.add('live');
   }
+  /* The film only ever moves through pictures that are open and ready, so it never jumps and never shows a hole.
+     From where it is (t0) toward where it wants to be (t1) it hops from one downloaded frame to the next: if the next one
+     is still being opened (a few milliseconds) or has not come down yet, it waits at the last ready one. */
+  const have = f => state[f] === 2;
+  function allow(t0, t1) {
+    if (!dec.size || t0 === t1) return t1;
+    const st = t1 > t0 ? 1 : -1, p0 = t0 * FPS, p1 = t1 * FPS;
+    let A = -1; dec.forEach((_, f) => { if (f <= p0 + 1e-6 && f > A) A = f; });      // the ready frame the film stands on
+    if (A < 0 || (st < 0 && p1 >= A)) return t1;
+    for (;;) {
+      const n0 = pos[A] + st; if (n0 < 0 || n0 >= WANT.length) return t1;           // the first or the last frame: nothing beyond to wait for
+      let g = -1; for (let n = n0; n >= 0 && n < WANT.length; n += st) { if (have(WANT[n])) { g = WANT[n]; break; } }
+      if (g < 0 || !dec.has(g)) return st > 0 ? Math.max(t0, Math.min(t1, A / FPS)) : Math.min(t0, Math.max(t1, A / FPS));
+      if (st > 0 ? g >= p1 : g <= p1) return t1;
+      A = g;
+    }
+  }
+  const FW = small ? 540 : 1440;                          // the frames' own width: a bigger canvas only costs more to fill
   function size() {
-    const d = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    let d = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75); if (cv.clientWidth * d > FW) d = Math.max(1, FW / cv.clientWidth);
+    const w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
     if (!w || !h || (w === cv.width && h === cv.height)) return;
     cv.width = w; cv.height = h; drawn = -1; show(asked);
   }
@@ -1289,27 +1337,30 @@ const Tour = (() => {
   /* the network side: compressed bytes only */
   const load = i => { state[i] = 1; return fetch(url(i)).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { blobs[i] = b; state[i] = 2; loaded++; pump(); }, () => { state[i] = 0; }); };
   /* the decode side: keep the frames just ahead of the camera (in the direction it is moving) ready, drop the rest */
-  const inWin = n => n >= (dir > 0 ? wcur - BEHIND : wcur - AHEAD) && n <= (dir > 0 ? wcur + AHEAD : wcur + BEHIND);
+  let keepA = -1, keepB = -1;                             // the nearest downloaded frames on each side of the camera are always kept open
+  const inWin = n => (n >= (dir > 0 ? wcur - BEHIND : wcur - AHEAD) && n <= (dir > 0 ? wcur + AHEAD : wcur + BEHIND)) || n === keepA || n === keepB;
   function drop(img) { if (img.close) img.close(); else if (img._u) URL.revokeObjectURL(img._u); }
   function decode(i) {
     busy.add(i);
     const done = img => {
       busy.delete(i);
       if (!inWin(pos[i])) drop(img);
-      else { dec.set(i, img); if (drawn < 0 || Math.abs(i - asked) < Math.abs(shownFrame - asked)) { drawn = -1; show(asked); } }
+      else { dec.set(i, img); if (drawn < 0) show(asked); }
       pump();
     };
-    const fail = () => { busy.delete(i); };
+    const fail = () => { busy.delete(i); state[i] = 3; };
     if (IB) createImageBitmap(blobs[i]).then(done, fail);
     else { const im = new Image(), u = URL.createObjectURL(blobs[i]); im.src = u; im.decode().then(() => { im._u = u; done(im); }, () => { URL.revokeObjectURL(u); fail(); }); }
   }
   function pump() {
-    dec.forEach((img, i) => { if (!inWin(pos[i]) && i !== shownFrame) { drop(img); dec.delete(i); } });
+    keepA = keepB = -1;
+    for (let n = wcur; n >= 0; n--) if (have(WANT[n])) { keepB = n; break; }
+    for (let n = wcur + 1; n < WANT.length; n++) if (have(WANT[n])) { keepA = n; break; }
+    dec.forEach((img, i) => { if (!inWin(pos[i]) && i !== shownFrame && i !== fadeK) { drop(img); dec.delete(i); } });
+    const want = i => { if (busy.size < DECODERS && i >= 0 && have(i) && !dec.has(i) && !busy.has(i)) decode(i); };
+    if (keepB >= 0) want(WANT[keepB]); if (keepA >= 0) want(WANT[keepA]);
     for (let s = 0; s <= Math.max(AHEAD, BEHIND) && busy.size < DECODERS; s++) {
-      for (const n of [wcur + dir * s, wcur - dir * s]) {
-        if (busy.size >= DECODERS || n < 0 || n >= WANT.length || !inWin(n)) continue;
-        const i = WANT[n]; if (state[i] === 2 && !dec.has(i) && !busy.has(i)) decode(i);
-      }
+      for (const n of [wcur + dir * s, wcur - dir * s]) { if (n >= 0 && n < WANT.length && inWin(n)) want(WANT[n]); }
     }
   }
   /* the next frame to fetch: what is just ahead of the camera first, then a coarse pass over the whole film, then the rest */
@@ -1318,7 +1369,7 @@ const Tour = (() => {
     for (let n = 0; n < WANT.length; n++) {
       const i = WANT[n]; if (state[i]) continue;
       const d = (i - a) * dir, dist = d >= 0 ? d : -d * 1.6;
-      const sc = dist <= 40 ? dist : (n % 8 === 0 ? 1000 + dist : (slow ? 1e8 : 5000 + dist));
+      const sc = dist <= 40 ? dist + (slow && n % COARSE ? 60 : 0) : (n % 8 === 0 ? 1000 + dist : 5000 + dist);
       if (sc < score) { score = sc; best = i; }
     }
     return score >= 1e8 ? -1 : best;
@@ -1331,13 +1382,13 @@ const Tour = (() => {
     for (let n = 0; n < workers; n++) (async () => {
       for (;;) {
         const i = next();
-        if (i < 0) { if (WANT.every(k => state[k] === 2)) return; await wait(300); continue; }
+        if (i < 0) { if (WANT.every(k => state[k] >= 2)) return; await wait(300); continue; }
         await load(i);
       }
     })();
   }
 
-  let t = 0, last = 0, cur = -2;
+  let t = 0, last = 0, cur = -2, held = 0;
   function setBlock(now) {
     let k = -1; for (let i = 0; i < blocks.length; i++) if (t >= blocks[i].de - .04) k = i;
     if (k === cur) return; cur = k;
@@ -1348,17 +1399,19 @@ const Tour = (() => {
     if (r.bottom < -innerHeight || r.top > innerHeight * 2) { last = 0; return; }
     if (!started) start();
     const dt = last ? Math.min(60, now - last) : 16; last = now;
-    const goal = targetAt(-r.top / innerHeight - INTRO);
+    const goal = targetAt(-r.top / innerHeight - INTRO); let tWas = t;
     if (RM) { let s = 0; blocks.forEach(b => { if (goal >= b.de - .04) s = b.de; }); t = Math.min(DUR, s + .3); }
     else {
       const d = goal - t, cap = 3.4 * dt / 1000;                 // the film chases the scroll, never faster than 3.4 s of film per second
       t += clamp(d * (1 - Math.exp(-dt * .011)), -cap * 2, cap);
       if (Math.abs(goal - t) < .002) t = goal;
     }
-    const want = t * FPS, wn = wpos(want); if (wn !== wcur) { dir = wn > wcur ? 1 : -1; wcur = wn; pump(); }
+    let want = t * FPS, wn = wpos(want);
+    if (!RM) { const ok = allow(tWas, t); if (ok !== t) { t = ok; want = t * FPS; wn = wpos(want); held++; pump(); } }
+    if (wn !== wcur) { dir = wn > wcur ? 1 : -1; wcur = wn; pump(); }
     show(want); setBlock(now);
   }
-  return { frame, start, layout: size, _dbg: () => ({ t: +t.toFixed(2), loaded, cur, stride: STRIDE, want: WANT.length, decoded: dec.size, busy: busy.size }) };
+  return { frame, start, layout: size, _dbg: () => ({ t: +t.toFixed(2), loaded, cur, stride: STRIDE, want: WANT.length, decoded: dec.size, busy: busy.size, held, shown: shownFrame, fading: fadeK >= 0, w: wcur, dir, keys: [...dec.keys()].sort((x, y) => x - y).join(','), doing: [...busy].join(','), cv: cv.width + 'x' + cv.height }) };
 })();
 
 const Line = (() => {
@@ -1855,7 +1908,10 @@ import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 const tour = document.getElementById('top'), stage = tour.querySelector('.tr-stage');
 const layer = document.getElementById('intro'), canvas = document.getElementById('sfScene');
 const INTRO = +tour.dataset.intro || 1.3;              // screens of scroll the opening takes, before the tour moves
-const HAND = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261013_135027_b1d2981c-6b6a-45f7-875c-0cf7bb60077c.glb';
+// the model lives with the site, with textures sized for the screen (the original is 7.7 MB with three 4096 px maps:
+// a quarter of a gigabyte of video memory, which is what made cheap phones stall as the house opened)
+const SMALL = matchMedia('(max-width: 900px)').matches;
+const HAND = SMALL ? 'intro/hand-1k.glb' : 'intro/hand-2k.glb';
 const HANDS = [
   { side: -1, mirror: false, rot: [0, -Math.PI / 2, 0], tip: [-0.045, 0.045], phase: 0 },
   { side: 1, mirror: true, rot: [0, -Math.PI / 2, 0], tip: [0.045, 0.045], phase: 1.7 }
@@ -1866,12 +1922,15 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, easeOut = t => 1 - Math.pow(1 - t, 4);
 const smooth = (x, a, b) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-const fail = why => { window.__introFail && window.__introFail(why); };
+const fail = (why, force) => { window.__introFail && window.__introFail(why, force); };
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
 catch (e) { fail('webgl-error'); throw e; }
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('context-lost'); });
-renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(max-width: 900px)").matches ? 1.5 : 2));
+// drawing resolution: lower on phones, lower still on phones with little memory, and it steps down by itself if frames run slow
+let dpr = Math.min(devicePixelRatio, SMALL ? ((navigator.deviceMemory || 8) <= 4 ? 1.15 : 1.5) : 2);
+const DPR_MIN = SMALL ? 0.75 : 1;
+renderer.setPixelRatio(dpr);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const Q = new URLSearchParams(location.search), RAW = Q.get('skin') === '0';   // ?skin=0 shows the old finish, for comparison
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -2016,8 +2075,23 @@ function frame() {
   const p = arrive * (1 - part);
   pointer.sx += (pointer.x - pointer.sx) * 0.05; pointer.sy += (pointer.y - pointer.sy) * 0.05;
   rigs.forEach(rig => pose(rig, p, time, part));
-  const touch = smooth(p, 0.82, 1); warm.intensity = touch * 2.2; layer.style.setProperty('--touch', touch.toFixed(3));
+  const touch = smooth(p, 0.82, 1), ts = touch.toFixed(2); warm.intensity = touch * 2.2;
+  if (ts !== touchWas) { touchWas = ts; orb.style.setProperty('--touch', ts); }
   renderer.render(scene, camera);
+  pace();
+}
+/* watch the pace of the frames; when the device cannot keep up, draw the hands smaller, and as a last resort show the still picture */
+const orb = layer.querySelector('.sf-orb'); let touchWas = '';
+const gaps = []; let lastAt = 0, settle = 20;
+function pace() {
+  const now = performance.now(), dt = now - lastAt; lastAt = now;
+  if (dt > 200) return;                                   // the tab was away
+  if (settle > 0) { settle--; return; }
+  gaps.push(dt); if (gaps.length < 40) return;
+  const mid = gaps.slice().sort((a, b) => a - b)[20]; gaps.length = 0;
+  if (mid < 24) return;
+  if (dpr > DPR_MIN + 0.01) { dpr = Math.max(DPR_MIN, dpr * 0.72); renderer.setPixelRatio(dpr); resize(); settle = 12; window.__handsDpr = dpr; }
+  else if (SMALL && mid > 40 && (window.__introP || 0) < 0.05) fail('too-slow', true);
 }
 requestAnimationFrame(frame);
 const loader = new GLTFLoader();
@@ -2032,7 +2106,9 @@ Promise.all([loader.loadAsync(HAND), BAKE])
       SKIN.uHasBake.value = ok ? 1 : 0;
     });
     HANDS.forEach((cfg, i) => { const one = i === 0 ? g : { scene: cloneSkinned(g.scene) }; const rig = buildRig(one, cfg); rigs.push(rig); scene.add(rig); });
-    window.__introReady = true; canvas.classList.add('ready'); clock.start(); started = true;
+    // build the shaders off the main thread where the browser can, so the page does not freeze while the hands get ready
+    const go = () => { if (document.documentElement.classList.contains('no3d')) return; window.__introReady = true; canvas.classList.add('ready'); clock.start(); started = true; };
+    (renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve()).then(go, go);
   })
   .catch(err => { console.warn('3D hands unavailable', err); fail('model-error'); });
 window.__hands = { rigs, view, skin: SKIN, gl: renderer };
