@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Connect Job, one call connects you to the right person</title>
-<meta name="description" content="Connect Job: tell us the job and one call connects you to the right person. Cleaning, garden, carpentry, electrical, plumbing, painting and odd jobs.">
+<meta name="description" content="Connect Job: tell us the job and one call connects you to the right person. Cleaning, carpentry and painting for your home.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12100d">
 <link rel="icon" href="data:,">
@@ -181,7 +181,7 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 .tr-hero{opacity:0;transition:opacity .5s ease}
 .tr-hero.in{opacity:1;transition:opacity .9s ease}
 /* ---------- the opening: two hands meet on white; scrolling pulls them apart and a circle opens onto the house ---------- */
-.sf{--ink:#0b0b0c;--muted:#8a8a8e;--line:#77777b;--pad:clamp(16px,2.7vw,34px);--touch:0;--hole:0px;--fade:1;position:absolute;inset:0;z-index:5;overflow:hidden;isolation:isolate;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+.sf{--ink:#0b0b0c;--muted:#5f5f64;--line:#77777b;--pad:clamp(16px,2.7vw,34px);--touch:0;--hole:0px;--fade:1;position:absolute;inset:0;z-index:5;overflow:hidden;isolation:isolate;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
   -webkit-mask-image:radial-gradient(circle at 50% 46%,transparent var(--hole),#000 calc(var(--hole) + 1px));mask-image:radial-gradient(circle at 50% 46%,transparent var(--hole),#000 calc(var(--hole) + 1px))}
 .sf.through{pointer-events:none}
 .sf.gone{visibility:hidden}
@@ -197,7 +197,7 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 @keyframes sfspin{to{transform:rotate(360deg)}}
 .sf-title{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);z-index:1;margin:0;text-align:center;font-weight:600;font-size:clamp(34px,5vw,76px);line-height:1.05;letter-spacing:-.035em;white-space:nowrap;opacity:var(--fade)}
 .sf-title span{display:block}
-.sf-title .soft{color:#b9b9bd}
+.sf-title .soft{color:#8e8e93}
 .sf-title .line{animation:sfrise 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
 .sf-title .line:nth-child(2){animation-delay:.55s}
 @keyframes sfrise{from{opacity:0;transform:translateY(.45em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
@@ -363,7 +363,7 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 }
 @media (prefers-reduced-motion:reduce){.v-meet>*,.v-mdo li,.v-m img{transition:none}}
 /* ---------- the same ivory, ink and serif finish over the team section ---------- */
-.mv{--v-ink:#221c16;--v-mid:#7b7064;--v-dim:#b5aa9a;background:var(--bg)}
+.mv{--v-ink:#221c16;--v-mid:#62584e;--v-dim:#857a6c;background:var(--bg)}
 .v-wide{font-family:Inter,system-ui,sans-serif;font-weight:500;text-transform:uppercase}
 .v-page,.v-head{background:var(--bg)}
 .v-head{padding:calc(24*var(--u)) calc(64*var(--u)) calc(16*var(--u))}
@@ -466,7 +466,7 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 }
 
 /* ---------- book a job: one form, questions that follow the service ---------- */
-.bk{--bk-ink:#221c16;--bk-mid:#7b7064;--bk-line:rgba(34,28,22,.18);--bk-bg:#fbf8f2;position:relative;background:var(--bk-bg);color:var(--bk-ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.5}
+.bk{--bk-ink:#221c16;--bk-mid:#62584e;--bk-line:rgba(34,28,22,.18);--bk-bg:#fbf8f2;position:relative;background:var(--bk-bg);color:var(--bk-ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.5}
 .bk-in{max-width:1240px;margin:0 auto;padding:clamp(72px,11vh,130px) clamp(18px,4.4vw,64px) clamp(64px,9vh,110px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);align-items:start}
 .bk-side{position:sticky;top:clamp(32px,8vh,80px)}
 .bk-kick{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--bk-mid)}
@@ -555,7 +555,7 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 .bk-list button:hover i::after{transform:translateX(4px)}
 .bk-list button:focus-visible{outline:2px solid var(--bk-ink);outline-offset:-2px}
 
-.fp{position:fixed;inset:0;z-index:200;font-family:Inter,sans-serif;color:#221c16;--bk-ink:#221c16;--bk-mid:#7b7064;--bk-line:rgba(34,28,22,.16)}
+.fp{position:fixed;inset:0;z-index:200;font-family:Inter,sans-serif;color:#221c16;--bk-ink:#221c16;--bk-mid:#62584e;--bk-line:rgba(34,28,22,.16)}
 .fp[hidden]{display:none}
 .fp-veil{position:absolute;inset:0;background:rgba(20,15,10,.42);opacity:0;transition:opacity .45s ease}
 .fp-panel{position:absolute;top:0;right:0;bottom:0;width:min(760px,100%);background:#fbf8f2;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -588,11 +588,267 @@ html.fp-on{overflow:hidden}
 @media (max-width:620px){.fp-grid{grid-template-columns:1fr}.fp-head{padding-top:20px}.fp-x{width:42px;height:42px}}
 @media (prefers-reduced-motion:reduce){.fp-panel,.fp-veil{transition:none}}
 
+
+/* =====================================================================
+   v3 · clearer offer, one header, quote first. Same cream, ink and big type.
+   ===================================================================== */
+:root{--gh:64px;--bar:0px;--accent:#8a5f28;--accent-dk:#6c4919;--accent-lt:#f0d6a6;--err:#a3361c}
+html{scroll-padding-top:calc(var(--gh) + 8px)}
+body{padding-bottom:var(--bar)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tr :focus-visible{outline-color:var(--accent-lt)}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:400;padding:12px 18px;border-radius:10px;background:#221c16;color:#fff;font:500 14px Inter,sans-serif;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* buttons: one accent for "request a quote", outlines for everything else */
+.btn-q{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 15px/1 Inter,sans-serif;letter-spacing:-.005em;white-space:nowrap;cursor:pointer;box-shadow:0 8px 22px -10px rgba(108,73,25,.75);transition:background .2s,transform .2s,box-shadow .2s}
+.btn-q::after{content:"→";transition:transform .25s}
+.btn-q:hover{background:var(--accent-dk)}
+.btn-q:hover::after{transform:translateX(3px)}
+.btn-q:active{transform:scale(.97)}
+.btn-wa,.btn-ln{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border:1px solid rgba(34,28,22,.35);border-radius:999px;background:transparent;color:#221c16;font:500 15px/1 Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn-wa:hover,.btn-ln:hover{background:#221c16;border-color:#221c16;color:#fff}
+.btn-wa svg,.btn-ln svg,.gh-wa svg,.mbar-i svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.tr .btn-ln,.tr .btn-wa{color:#fff;border-color:rgba(255,255,255,.55)}
+.tr .btn-ln:hover,.tr .btn-wa:hover{background:#fff;color:#12100d;border-color:#fff}
+
+/* the header, on every screen */
+.gh{position:fixed;inset:0 0 auto 0;height:var(--gh);z-index:150;display:flex;align-items:center;gap:20px;padding:0 clamp(16px,2.8vw,40px);background:rgba(251,248,242,.92);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid rgba(34,28,22,.1);color:#221c16;font-family:Inter,sans-serif}
+.gh-brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.gh-brand svg{width:34px;height:21px;flex:none}
+.gh-brand small{font-weight:400;font-size:13px;letter-spacing:0;color:#5d5348;padding-left:10px;margin-left:2px;border-left:1px solid rgba(34,28,22,.22)}
+.gh-nav{display:flex;gap:2px;margin:0 auto}
+.gh-nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:14.5px;color:#3f362d;transition:background .2s,color .2s}
+.gh-nav a:hover{background:rgba(34,28,22,.06);color:#221c16}
+.gh-nav a.on{color:#221c16;font-weight:500}
+.gh-nav a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;border-radius:2px;background:var(--accent)}
+.gh-act{display:flex;align-items:center;gap:6px;margin-left:auto}
+.gh-nav+.gh-act{margin-left:0}
+.gh-wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;font-size:14.5px;color:#221c16;white-space:nowrap;transition:background .2s}
+.gh-wa:hover{background:rgba(34,28,22,.07)}
+.gh-q{min-height:44px;padding:0 20px;font-size:14px}
+.gh-menu{display:none;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid rgba(34,28,22,.25);border-radius:999px;font:500 14px Inter,sans-serif;color:#221c16;cursor:pointer}
+.gh-menu i{position:relative;width:16px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .25s}
+.gh.menu .gh-menu i{transform:rotate(90deg)}
+@media (max-width:1180px){.gh-brand small{display:none}}
+@media (max-width:1040px){.gh-wa span{display:none}.gh-wa{padding:0 12px}.gh-nav a{padding:0 11px}}
+
+/* the bar at the bottom of the phone: always one tap from a quote, a chat or a call */
+.mbar{display:none}
+@media (max-width:900px){
+  :root{--gh:58px;--bar:calc(68px + env(safe-area-inset-bottom))}
+  .gh{gap:12px}
+  .gh-nav{display:none;position:fixed;top:var(--gh);left:0;right:0;flex-direction:column;gap:0;margin:0;padding:6px 16px 18px;background:#fbf8f2;border-bottom:1px solid rgba(34,28,22,.12);box-shadow:0 18px 30px -18px rgba(34,28,22,.35)}
+  .gh.menu .gh-nav{display:flex}
+  .gh-nav a{min-height:54px;padding:0 6px;border-radius:0;border-bottom:1px solid rgba(34,28,22,.1);font-size:18px}
+  .gh-nav a.on::after{left:6px;right:auto;width:28px;bottom:10px}
+  .gh-wa,.gh-q{display:none}
+  .gh-menu{display:inline-flex}
+  .mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:150;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(251,248,242,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(34,28,22,.12);font-family:Inter,sans-serif}
+  .mbar .btn-q{flex:1;min-height:50px;padding:0 16px}
+  .mbar-i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:68px;min-height:50px;border:1px solid rgba(34,28,22,.2);border-radius:16px;font-size:11.5px;font-weight:500;color:#221c16}
+  .mbar-i:active{background:rgba(34,28,22,.07)}
+  html.fp-on .mbar{display:none}
+}
+
+/* the sticky stages sit between the header and the bar, so nothing is ever under them */
+.tr-stage{top:var(--gh);height:calc(100vh - var(--gh) - var(--bar));height:calc(100svh - var(--gh) - var(--bar))}
+.v-page{top:var(--gh);height:calc(100svh - var(--gh) - var(--bar));min-height:420px;grid-template-rows:1fr}
+.v-head{display:none}
+
+/* the opening: what we do, where, and how to ask, on the first screen */
+.sf-foot{grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);gap:28px;align-items:end;padding:0 var(--pad) clamp(22px,4.6vh,42px)}
+.sf-pitch .eyebrow{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#4f4f54}
+.sf-lead{margin:0 0 20px!important;max-width:25em!important;font-size:clamp(17px,1.45vw,21px)!important;line-height:1.32!important;letter-spacing:-.015em;color:#111}
+.sf-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.sf .btn-wa,.sf .btn-ln{color:#0b0b0c;border-color:rgba(11,11,12,.3)}
+.sf .btn-wa:hover,.sf .btn-ln:hover{background:#0b0b0c;border-color:#0b0b0c;color:#fff}
+.sf-mid{display:flex;flex-direction:column;align-items:center;gap:12px;justify-self:center}
+.sf-skip{min-height:44px;padding:0 20px;border:1px solid rgba(11,11,12,.3);border-radius:999px;background:rgba(255,255,255,.7);font:500 14px Inter,sans-serif;color:#0b0b0c;cursor:pointer;transition:background .2s,color .2s}
+.sf-skip:hover{background:#0b0b0c;color:#fff}
+.sf-scroll{font-size:12px;color:var(--muted)}
+.sf-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;max-width:440px;margin:0!important}
+.sf-tags p{width:100%;margin:0 0 4px;text-align:right;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#4f4f54}
+.sf-tags a{height:44px!important;padding:0 18px!important;font-size:14px!important;color:#2b2b2f!important;border-color:rgba(11,11,12,.3)!important}
+.sf-tags a:hover{color:#fff!important}
+.sf-tags a.all{border-style:dashed!important}
+.sf-still{position:absolute;inset:0;z-index:6;width:100%;height:100%;object-fit:cover;object-position:50% 46%;pointer-events:none;transition:opacity .3s}
+.sf-still.gone{visibility:hidden}
+html.no3d #sfScene{display:none}
+.tr-skip{position:absolute;right:clamp(16px,2.8vw,40px);bottom:clamp(16px,3.2vh,32px);z-index:8;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(18,16,13,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 14px Inter,sans-serif;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+html.in-tour .tr-skip{opacity:1;visibility:visible;transition:opacity .3s}
+.tr-skip:hover{background:#fff;color:#12100d}
+@media (max-width:900px){
+  .sf-title{top:30%!important}
+  .sf-foot{grid-template-columns:1fr;gap:14px;padding-bottom:18px}
+  .sf-ctas,.sf-scroll{display:none}
+  .sf-lead{font-size:16px!important;margin:0!important}
+  .sf-mid{position:absolute;top:-14px;right:var(--pad);align-items:flex-end}
+  .sf-skip{min-height:40px;padding:0 16px;font-size:13px}
+  .sf-tags{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;max-width:none;margin:0 calc(-1*var(--pad))!important;padding:2px var(--pad) 4px;scrollbar-width:none}
+  .sf-tags::-webkit-scrollbar{display:none}
+  .sf-tags p{display:none}
+  .sf-tags a{flex:none}
+  .tr-skip{top:14px;bottom:auto;right:14px;min-height:40px;font-size:13px}
+}
+
+/* the cover on the first frame of the house */
+.tr-hero .cv-btns{display:flex;flex-wrap:wrap;gap:10px}
+.tr-hero .cv-sub{max-width:34em}
+
+/* the team */
+.v-note{position:absolute;z-index:103;right:calc(40*var(--u));top:calc(26*var(--u));margin:0;font-size:12.5px;letter-spacing:.02em;color:var(--v-mid)}
+.v-mbook.btn-q{min-height:50px;padding:0 24px;font-size:15px;background:var(--accent)}
+.v-mbook.btn-q::after{content:"→"}
+@media (max-width:820px){.v-note{top:12px;right:14px;font-size:12px}}
+
+/* services: each row is clearly a button */
+.bk{scroll-margin-top:var(--gh)}
+.bk-note a{color:var(--bk-ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}
+.bk-list button{min-height:96px;padding:18px 8px;border-radius:0}
+.bk-list button:hover{padding-left:16px;background:rgba(138,95,40,.06)}
+.bk-list i{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid rgba(34,28,22,.3);border-radius:999px;font-size:14px;font-weight:500;color:var(--bk-ink)}
+.bk-list i::after{content:"→"}
+.bk-list button:hover i{background:var(--accent);border-color:var(--accent);color:#fff}
+.bk-list small{color:var(--bk-mid)}
+@media (max-width:560px){
+  .bk-list button{grid-template-columns:2.2em 1fr;row-gap:12px;padding:18px 4px}
+  .bk-list i{grid-column:2;justify-self:start}
+}
+
+/* how it works */
+.hw2{background:var(--bg,#f4efe6);color:#221c16;font-family:Inter,sans-serif;scroll-margin-top:var(--gh)}
+.hw2-in{max-width:1240px;margin:0 auto;padding:clamp(72px,11vh,120px) clamp(18px,4.4vw,64px)}
+.hw2-head h2{margin:0;font-weight:300;font-size:clamp(34px,3.4vw + 8px,62px);line-height:1;letter-spacing:-.05em}
+.hw2-head h2 span{color:#62584e}
+.hw2-steps{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid rgba(34,28,22,.18);counter-reset:hw}
+.hw2-steps li{counter-increment:hw;padding:26px 28px 8px 0}
+.hw2-steps li+li{padding-left:28px;border-left:1px solid rgba(34,28,22,.12)}
+.hw2-steps li::before{content:counter(hw,decimal-leading-zero);display:block;margin-bottom:18px;font-size:12px;font-weight:500;letter-spacing:.16em;color:var(--accent)}
+.hw2-steps b{display:block;font-weight:400;font-size:clamp(20px,1.1vw + 12px,26px);letter-spacing:-.03em;line-height:1.15}
+.hw2-steps p{margin:12px 0 0;font-size:15px;line-height:1.6;color:#4f463c}
+.hw2-facts{margin:clamp(40px,6vh,64px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hw2-facts div{padding:22px 24px;background:#fbf8f2;border-radius:18px}
+.hw2-facts dt{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#62584e}
+.hw2-facts dd{margin:10px 0 0;font-size:15.5px;line-height:1.55}
+@media (max-width:900px){.hw2-steps{grid-template-columns:1fr 1fr}.hw2-steps li:nth-child(3){padding-left:0;border-left:0}.hw2-steps li{border-top:1px solid rgba(34,28,22,.12)}.hw2-facts{grid-template-columns:1fr}}
+@media (max-width:560px){.hw2-steps{grid-template-columns:1fr}.hw2-steps li,.hw2-steps li+li{padding:22px 0 10px;border-left:0}}
+
+/* contact */
+.ct{background:#fbf8f2;color:#221c16;font-family:Inter,sans-serif;scroll-margin-top:var(--gh)}
+.ct-in{max-width:1240px;margin:0 auto;padding:clamp(72px,11vh,120px) clamp(18px,4.4vw,64px) clamp(56px,8vh,90px)}
+.ct h2{margin:0;font-weight:300;font-size:clamp(34px,3.4vw + 8px,62px);line-height:1;letter-spacing:-.05em}
+.ct h2 span{color:#62584e}
+.ct-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.ct .bk-foot{--bk-line:rgba(34,28,22,.16);--bk-mid:#62584e;--bk-ink:#221c16}
+.bk-foot{align-items:center}
+.bk-foot a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:560px){.ct-acts>*{width:100%}}
+
+/* the form panel */
+.fp-panel{width:min(720px,100%)}
+.fp-head{padding-bottom:16px;border-bottom:1px solid var(--bk-line);background:#fbf8f2}
+.fp-ht{min-width:0}
+.fp-steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;counter-reset:st}
+.fp-steps li{counter-increment:st;display:flex;align-items:center;gap:8px;font-size:13.5px;color:#7a7065}
+.fp-steps li::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;font-size:12px;font-weight:600}
+.fp-steps li.on{color:#221c16;font-weight:600}
+.fp-steps li.on::before{background:#221c16;border-color:#221c16;color:#fff}
+.fp-steps li.ok{color:var(--accent)}
+.fp-steps li.ok::before{content:"✓";background:var(--accent);border-color:var(--accent);color:#fff}
+.fp-form,.fp-done{padding-top:22px}
+.fp-intro{margin:0 0 22px;font-size:15px;line-height:1.55;color:#4f463c}
+.fp-req{color:var(--err);text-decoration:none;margin-left:3px;font-weight:600}
+.fp-opt{font-style:normal;font-size:12.5px;color:#6b6157;margin-left:6px}
+.fp fieldset.bk-q{margin:0 0 26px;padding:0;border:0;min-width:0;grid-column:1/-1}
+.fp .bk-q legend{float:none;width:auto;display:block;margin:0 0 11px;padding:0;font-size:14.5px;color:#3f362d}
+.fp .bk-field{margin:0 0 26px}
+.fp .bk-field label{display:block}
+.fp .bk-field label span{display:block;margin-bottom:6px;font-size:14.5px;color:#3f362d}
+.fp .bk-field input,.fp .bk-field textarea{font-size:17px;min-height:50px;border-bottom-color:rgba(34,28,22,.35)}
+.fp .bk-field textarea{min-height:96px;padding-top:12px}
+.fp .bk-opts span{min-height:46px;padding:0 18px;font-size:15px;border-color:rgba(34,28,22,.28)}
+.fp .bk-opts input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.fp .bk-opts input:checked+span{background:#221c16;border-color:#221c16;color:#fff}
+.fp-msg{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--err);font-weight:500}
+.fp-msg:empty{display:none}
+.fp-msg::before{content:"! ";font-weight:700}
+.fp .bk-bad legend,.fp .bk-bad label span{color:var(--err)}
+.fp .bk-bad input,.fp .bk-bad textarea{border-bottom:2px solid var(--err)}
+.fp .bk-bad .bk-opts span{border-color:rgba(163,54,28,.55)}
+.fp-errs{margin:0 0 24px;padding:16px 18px;border-left:4px solid var(--err);border-radius:4px 12px 12px 4px;background:#fbece6;color:#5b1d0e;font-size:15px}
+.fp-errs p{margin:0 0 6px}
+.fp-errs ul{margin:0;padding-left:18px}
+.fp-errs a{color:#5b1d0e;text-decoration:underline;text-underline-offset:3px;line-height:1.9}
+.fp-sec{border-top:1px solid var(--bk-line);padding-top:22px;margin:0 0 6px}
+.fp-sec h3{margin:0 0 18px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.fp-next{margin:6px 0 0;padding:16px 18px;border-radius:14px;background:#f1eadd;font-size:14.5px;line-height:1.55;color:#3f362d}
+.fp-next p{margin:0}
+.fp-send{gap:12px 18px;padding-top:22px;margin-top:22px}
+.fp-back{min-height:48px;padding:0 6px;font:500 15px Inter,sans-serif;color:#3f362d;text-decoration:underline;text-underline-offset:4px;cursor:pointer;background:none;border:0}
+.fp-back:hover{color:#221c16}
+.fp-back[hidden]{display:none}
+.fp-state{color:var(--accent)!important}
+.fp-done h3{margin:8px 0 10px}
+.fp-lead{margin:0 0 22px;font-size:16px;line-height:1.55;color:#3f362d}
+.fp-track{list-style:none;margin:0 0 22px;padding:18px 20px;border-radius:16px;background:#f1eadd}
+.fp-track li{position:relative;padding:7px 0 7px 32px;font-size:15px;color:#6b6157}
+.fp-track li::before{content:"";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;border:1.5px solid #a89c8c;box-sizing:border-box}
+.fp-track li.ok{color:#221c16}
+.fp-track li.ok::before{content:"✓";display:grid;place-items:center;font-size:12px;color:#fff;background:var(--accent);border-color:var(--accent)}
+.fp-track li.now{color:#221c16;font-weight:600}
+.fp-track li.now::before{border:6px solid var(--accent)}
+.fp-small{margin:0 0 14px;font-size:14px;line-height:1.5;color:#5d5348}
+.fp-small:empty{display:none}
+.fp-acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
+.fp-acts2{margin-top:10px;gap:4px 24px}
+.fp-msg-box,.fp-msg{}
+details.fp-msg{margin:8px 0 18px;color:#221c16;font-weight:400}
+details.fp-msg::before{content:none}
+details.fp-msg summary{min-height:44px;display:flex;align-items:center;font-size:15px;cursor:pointer;color:#221c16}
+details.fp-msg pre{margin:6px 0 0;padding:16px 18px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;border:1px solid var(--bk-line);border-radius:12px;background:#fff;font:14px/1.6 ui-monospace,Menlo,monospace;color:#221c16}
+@media (max-width:620px){.fp-head{padding:16px 18px 14px}.fp-head h2{font-size:30px}.fp-steps{gap:6px 12px}.fp-steps li{font-size:12.5px}.fp-form,.fp-done{padding-left:18px;padding-right:18px}.fp-send .btn-q,.fp-acts .btn-q,.fp-acts .btn-ln{width:100%}}
+@media (prefers-reduced-motion:reduce){.btn-q,.btn-q::after,.tr-skip,.sf-still{transition:none}}
+details.fp-msg summary{gap:10px;text-decoration:underline;text-underline-offset:4px;list-style:none}
+details.fp-msg summary::-webkit-details-marker{display:none}
+details.fp-msg summary::before{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+details.fp-msg[open] summary::before{transform:rotate(45deg)}
+.fp [hidden],.gh [hidden],.sf [hidden],.hw2 [hidden]{display:none!important}
+@media (max-width:820px){.v-note{left:14px;right:auto;top:10px}}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){.sf-still{object-fit:contain;object-position:50% 50%}}
+
+/* ---- quieter team: three people, no voice buttons, no big counter ---- */
+.mv .v-hear,.mv .v-mhear,.mv .v-look{display:none!important}
+.mv .v-tag{gap:0}
+@media (min-width:821px){.sf-tags p{flex:0 0 100%;max-width:none}}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#services" data-go="services">Skip to services</a>
+<header class="gh" id="gh">
+  <a class="gh-brand" href="#top" data-go="top" aria-label="Connect Job, back to the start"><svg viewBox="0 0 42 26" fill="currentColor" aria-hidden="true"><path d="M1 15.5C1 9.7 5.7 5 11.5 5c3.3 0 5.8 1.4 7.9 3.6l-5 4.9c-.9-.9-1.7-1.5-2.9-1.5-1.9 0-3.5 1.6-3.5 3.5H1Z"/><path d="M41 10.5C41 16.3 36.3 21 30.5 21c-3.3 0-5.8-1.4-7.9-3.6l5-4.9c.9.9 1.7 1.5 2.9 1.5 1.9 0 3.5-1.6 3.5-3.5H41Z"/><path d="M14.2 15.9 19.3 10.9l4.2 4.2-5.1 5z"/></svg><span>Connect Job</span><small>Home services</small></a>
+  <nav class="gh-nav" id="ghNav" aria-label="Main">
+    <a href="#services" data-go="services">Services</a>
+    <a href="#how" data-go="how">How it works</a>
+    <a href="#team" data-go="team">Team</a>
+    <a href="#contact" data-go="contact">Contact</a>
+  </nav>
+  <div class="gh-act">
+    <a class="gh-wa" href="https://wa.me/61424485214" data-wa target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z"/><path d="M9.1 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.8-.7-5-2.9-5.7-5.7-.2-.7 0-1.5.4-2.1Z"/></svg><span>Chat on WhatsApp</span></a>
+    <a class="btn-q gh-q" href="#services" data-book="">Request a quote</a>
+    <button class="gh-menu" id="ghMenu" type="button" aria-expanded="false" aria-controls="ghNav"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+<div class="mbar" role="group" aria-label="Contact Connect Job">
+  <a class="btn-q" href="#services" data-book="">Request a quote</a>
+  <a class="mbar-i" href="https://wa.me/61424485214" data-wa target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z"/><path d="M9.1 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.8-.7-5-2.9-5.7-5.7-.2-.7 0-1.5.4-2.1Z"/></svg><span>WhatsApp</span></a>
+  <a class="mbar-i" href="tel:+61424485214"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>Call</span></a>
+</div>
+<main id="main">
 
-<section class="tr" id="top" data-intro="1.3" aria-label="Connect Job: a tour of one home, trade by trade">
+<section class="tr" id="top" data-intro="1" aria-label="Connect Job: a tour of one home, trade by trade">
   <div class="tr-stage">
     <picture class="tr-poster" aria-hidden="true">
       <source media="(orientation: portrait) and (max-width: 900px)" srcset="tour/mobile/0001.webp">
@@ -601,118 +857,82 @@ html.fp-on{overflow:hidden}
     <canvas class="tr-canvas" id="trCanvas" aria-hidden="true"></canvas>
     <div class="tr-blocks" id="trBlocks">
       <article class="tr-b tr-hero" data-de="0">
-        <div class="cv-pad cv-navwrap">
-          <nav class="cv-nav" aria-label="Main">
-            <a class="cv-logo" href="#top" data-go="top">Connect Job</a>
-            <div class="cv-links">
-              <a href="#team" data-go="team">The team</a>
-              <a href="mailto:?subject=Connect%20Job">Contact</a>
-            </div>
-            <a class="cv-chat" href="#book" data-book="">Start a Chat</a>
-          </nav>
-        </div>
         <div class="cv-pad cv-body">
           <div class="cv-grid">
             <div>
-              <h1 class="cv-h" id="cvH" aria-label="Your home, in the right hands.">Your home,
-in the right hands.</h1>
-              <p class="cv-sub cv-fade" data-delay="800" data-dur="1000">One call, and the right person is on the way.</p>
+              <h2 class="cv-h" id="cvH" aria-label="Your home, in the right hands.">Your home,
+in the right hands.</h2>
+              <p class="cv-sub cv-fade" data-delay="800" data-dur="1000">Cleaning, carpentry and painting. Tell us the job and we send the right person.</p>
               <div class="cv-btns cv-fade" data-delay="1200" data-dur="1000">
-                <a class="cv-b1" href="#book" data-book="">Start a Chat</a>
-                <a class="cv-b2" href="#team" data-go="team">Meet the team</a>
+                <a class="btn-q" href="#services" data-book="">Request a quote</a>
+                <a class="btn-ln" href="#services" data-go="services">See the services</a>
               </div>
             </div>
           </div>
         </div>
       </article>
-      <article class="tr-b p-br" data-de="1">
-        <div class="tr-card">
-          <p class="tr-lab">01 · Garden</p>
-          <h3>Hedges, lawns<br>and cypresses</h3>
-          <p class="tr-line">Kept like this, week after week.</p>
-          <a class="tr-go" href="#team" data-meet="1">The gardener</a>
-        </div>
-      </article>
-      <article class="tr-b p-br" data-de="2.6">
-        <div class="tr-card">
-          <p class="tr-lab">02 · Electrical</p>
-          <h3>Three pendants,<br>one electrician</h3>
-          <p class="tr-line">Lights, power and everything behind the wall.</p>
-          <a class="tr-go" href="#team" data-meet="3">The electrician</a>
-        </div>
-      </article>
+      <article class="tr-b tr-quiet" data-de="1.6" aria-hidden="true"></article>
       <article class="tr-b p-tr" data-de="4.2">
         <div class="tr-card">
-          <p class="tr-lab">03 · Carpentry</p>
+          <p class="tr-lab">01 · Carpentry</p>
           <h3>Walnut, doors<br>and frames</h3>
-          <p class="tr-line">Built, hung and repaired.</p>
-          <a class="tr-go" href="#team" data-meet="2">The carpenter</a>
+          <a class="tr-go" href="#team" data-meet="1">Meet the carpenter</a>
         </div>
       </article>
       <article class="tr-b p-bl" data-de="6.1">
         <div class="tr-card">
-          <p class="tr-lab">04 · Cleaning</p>
+          <p class="tr-lab">02 · Cleaning</p>
           <h3>Glass, marble<br>and timber, spotless</h3>
-          <p class="tr-line">Every surface cleaned and checked.</p>
-          <a class="tr-go" href="#team" data-meet="0">The cleaner</a>
+          <a class="tr-go" href="#team" data-meet="0">Meet the cleaner</a>
         </div>
       </article>
       <article class="tr-b p-tc" data-de="8.2">
         <div class="tr-card">
-          <p class="tr-lab">05 · Painting</p>
+          <p class="tr-lab">03 · Painting</p>
           <h3>Walls and trim<br>with clean lines</h3>
-          <p class="tr-line">Inside and out, prepared properly.</p>
-          <a class="tr-go" href="#team" data-meet="5">The painter</a>
-        </div>
-      </article>
-      <article class="tr-b p-mr" data-de="10">
-        <div class="tr-card">
-          <p class="tr-lab">06 · Plumbing</p>
-          <h3>Taps, drains<br>and hot water</h3>
-          <p class="tr-line">Found, fixed and tested.</p>
-          <a class="tr-go" href="#team" data-meet="4">The plumber</a>
+          <a class="tr-go" href="#team" data-meet="2">Meet the painter</a>
         </div>
       </article>
       <article class="tr-b p-tl" data-de="12.2">
         <div class="tr-card">
           <p class="tr-lab">One call</p>
           <h2>The whole house,<br>handled.</h2>
-          <div class="tr-btns"><a class="tr-b1" href="#book" data-book="">Start a Chat</a><a class="tr-go" href="#team" data-go="team">Meet the team</a></div>
+          <div class="tr-btns"><a class="btn-q" href="#services" data-book="">Request a quote</a><a class="tr-go" href="#team" data-go="team">Meet the team</a></div>
         </div>
       </article>
     </div>
-    <div class="sf" id="intro" aria-label="Connect Job, the right hands">
-      <div class="sf-top">
-        <a class="sf-brand" href="#top" data-go="top" aria-label="Connect Job"><svg viewBox="0 0 42 26" fill="currentColor" aria-hidden="true"><path d="M1 15.5C1 9.7 5.7 5 11.5 5c3.3 0 5.8 1.4 7.9 3.6l-5 4.9c-.9-.9-1.7-1.5-2.9-1.5-1.9 0-3.5 1.6-3.5 3.5H1Z"/><path d="M41 10.5C41 16.3 36.3 21 30.5 21c-3.3 0-5.8-1.4-7.9-3.6l5-4.9c.9.9 1.7 1.5 2.9 1.5 1.9 0 3.5-1.6 3.5-3.5H41Z"/><path d="M14.2 15.9 19.3 10.9l4.2 4.2-5.1 5z"/></svg><span>Connect Job</span></a>
-        <a class="sf-skip" href="#top" id="sfSkip">Skip intro</a>
-      </div>
+    <div class="sf" id="intro" aria-label="Connect Job, home services">
       <div class="sf-orb" aria-hidden="true"></div>
-      <h1 class="sf-title"><span class="line">Connect Job</span><span class="line"><span class="soft" style="display:inline">The right</span> hands</span></h1>
-      <footer class="sf-foot">
-        <div>
-          <div class="eyebrow">One call, one connection</div>
-          <p>Bringing you and the right tradesperson together, so every job at home is done properly</p>
+      <h1 class="sf-title"><span class="line">Connect Job</span><span class="line"><span class="soft">The right</span> hands</span></h1>
+      <div class="sf-foot">
+        <div class="sf-pitch">
+          <p class="eyebrow">Home services<span class="area" data-area hidden></span></p>
+          <p class="sf-lead">Cleaning, carpentry and painting for your home. Tell us the job and we send the right person.</p>
+          <div class="sf-ctas"><a class="btn-q" href="#services" data-book="">Request a quote</a><a class="btn-wa" href="https://wa.me/61424485214" data-wa target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z"/><path d="M9.1 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.8-.7-5-2.9-5.7-5.7-.2-.7 0-1.5.4-2.1Z"/></svg>Chat on WhatsApp</a></div>
         </div>
-        <div class="sf-scroll" aria-hidden="true">Scroll to come in<i></i></div>
-        <div class="sf-tags">
-          <a href="#team" data-meet="0">Cleaning</a>
-          <a href="#team" data-meet="1">Garden</a>
-          <a href="#team" data-meet="6">Repairs</a>
-        </div>
-      </footer>
+        <div class="sf-mid"><button class="sf-skip" id="sfSkip" type="button">Skip intro</button><span class="sf-scroll" aria-hidden="true">or scroll to take the tour<i></i></span></div>
+        <nav class="sf-tags" aria-label="Quick quote by service">
+          <p>Quick quote</p>
+          <a href="#services" data-book="cleaner">Cleaning</a>
+          <a href="#services" data-book="carpenter">Carpentry</a>
+          <a href="#services" data-book="painter">Painting</a>
+        </nav>
+      </div>
     </div>
+    <img class="sf-still" id="sfStill" alt="" hidden>
     <canvas id="sfScene" aria-hidden="true"></canvas>
+    <a class="tr-skip" id="trSkip" href="#services" data-go="services">Skip to services <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
-<section class="mv" id="team" aria-label="The team">
+<section class="mv" id="team" aria-label="The team, one person per service">
   <div class="v-page">
     <div class="v-head">
       <div class="v-r1">
         <a class="v-brand v-wide" href="#top" id="vBrand" aria-label="Connect Job, back to the top">Connect Job</a>
-        <nav class="v-tabs v-wide" aria-label="Sections"><a class="on" href="#team" aria-current="page" id="vTeam">The team</a><a href="#top" id="vHome">The tour</a><a href="mailto:?subject=Connect%20Job">Contact</a></nav>
+        <nav class="v-tabs v-wide" aria-label="Sections"><a class="on" href="#team" aria-current="page" id="vTeam">The team</a><a href="#top" id="vHome">The tour</a><a href="#contact" data-go="contact">Contact</a></nav>
         <div class="v-acct v-wide">
-          <a href="mailto:?subject=Connect%20Job">Talk to us</a>
+          <a href="#contact" data-go="contact">Talk to us</a>
           <a href="#team" aria-label="Saved jobs"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/></svg></a>
           <a href="#team" aria-label="Job list"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></a>
           <a href="#team">Job list (<span id="vCart">0</span>)</a>
@@ -724,13 +944,13 @@ in the right hands.</h1>
       <section class="v-stage" id="vStage" aria-label="The team in a line. Scroll, drag or use the arrow keys to bring the next person to the front." tabindex="0">
         <div class="v-line" id="vLine"></div>
         <div class="v-intro">
-          <h2 class="v-wide">One team. Every trade.</h2>
+          <h2 class="v-wide">Three trades. One team.</h2>
           <p class="v-say" id="vSay" aria-live="polite"></p>
           <button class="v-hear v-wide" id="vHear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 010 6"/></svg><span id="vHearTxt">Hear the cleaner</span></button>
         </div>
         <div class="v-tag">
           <div class="v-look v-wide"><span>No.</span><span class="v-win"><span class="v-roll" id="vRoll"></span></span></div>
-          <a class="v-shop v-wide" id="vBook" href="mailto:?subject=Connect%20Job">Book the cleaner</a>
+          <a class="v-shop v-wide" id="vBook" href="#services" data-book="cleaner">Request a quote</a>
         </div>
         <div class="v-meet" id="vMeet" hidden role="group" aria-labelledby="vmName">
           <button type="button" class="v-mx" id="vmX" aria-label="Close and go back to the line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -739,48 +959,97 @@ in the right hands.</h1>
           <p class="v-mq" id="vmQ"></p>
           <p class="v-ml">What I do</p>
           <ul class="v-mdo" id="vmDo"></ul>
-          <div class="v-mact"><a class="v-mbook" id="vmBook" href="#book" data-book="cleaner">Book the cleaner</a><button type="button" class="v-mhear" id="vmHear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 010 6"/></svg>Hear me</button></div>
-          <button type="button" class="v-mnext" id="vmNext">Meet the gardener</button>
+          <div class="v-mact"><a class="v-mbook btn-q" id="vmBook" href="#services" data-book="cleaner">Request a quote</a><button type="button" class="v-mhear" id="vmHear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 010 6"/></svg>Hear me</button></div>
+          <button type="button" class="v-mnext" id="vmNext">Meet the carpenter</button>
         </div>
+        <p class="v-note">Illustrations of each service</p>
         <div class="v-ring" id="vRing"></div>
       </section>
       <aside class="v-rail" id="vRail" aria-label="What this person does"></aside>
     </div>
   </div>
 </section>
-<section class="bk" id="book" aria-label="Book a job">
+<section class="bk" id="services" aria-labelledby="svcH">
   <div class="bk-in">
     <header class="bk-side">
-      <p class="bk-kick">Book a job</p>
-      <h2>Tell us the job.<br><span>We send the right person.</span></h2>
-      <p class="bk-note">Choose the service. Each one has its own short form with the questions that person needs to quote properly. It goes straight to our WhatsApp.</p>
+      <p class="bk-kick">Services</p>
+      <h2 id="svcH">What do you need done?<br><span>Choose a service to request a quote.</span></h2>
+      <p class="bk-note">A few quick questions, then your request is written into a WhatsApp message for you to send. Not sure which service? <a href="https://wa.me/61424485214" data-wa target="_blank" rel="noopener">Chat on WhatsApp</a> and tell us in your own words.</p>
     </header>
-    <ul class="bk-list" id="bkList" aria-label="Choose a service"></ul>
+    <ul class="bk-list" id="bkList" aria-label="Services"></ul>
   </div>
-  <footer class="bk-foot"><span>Connect Job</span><a href="https://wa.me/61424485214" target="_blank" rel="noopener">WhatsApp +61 424 485 214</a><a href="#top" data-go="top">Back to the top ↑</a></footer>
 </section>
+
+<section class="hw2" id="how" aria-labelledby="howH">
+  <div class="hw2-in">
+    <header class="hw2-head">
+      <p class="bk-kick">How it works</p>
+      <h2 id="howH">From request<br><span>to a confirmed job.</span></h2>
+    </header>
+    <ol class="hw2-steps">
+      <li><b>Request a quote</b><p>Use the short form or message us on WhatsApp. Tell us the service, your suburb and what needs doing.</p></li>
+      <li><b>Send it on WhatsApp</b><p>The form writes your request into a WhatsApp message. It is only sent when you press send in WhatsApp.</p></li>
+      <li><b>We reply with a quote</b><p>We read the details, ask about anything that is missing and come back with a quote and a time that suits you.<span class="hw2-time" data-response hidden></span></p></li>
+      <li><b>You confirm</b><p>Nothing is booked until you accept the quote and the time. Then the right person comes to do the job.</p></li>
+    </ol>
+    <dl class="hw2-facts">
+      <div><dt>Where we work</dt><dd data-area-text>Send us your suburb or postcode and we will confirm whether it is in our area.</dd></div>
+      <div><dt>Quote, request or booking?</dt><dd>A quote request is just a question. A job is only booked once you have agreed the price and the time with us.</dd></div>
+      <div><dt>The people on this page</dt><dd>They are illustrations of each service, not photos of individual tradespeople.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ct" id="contact" aria-labelledby="ctH">
+  <div class="ct-in">
+    <p class="bk-kick">Contact</p>
+    <h2 id="ctH">Prefer to talk it through?<br><span>Message or call us.</span></h2>
+    <div class="ct-acts">
+      <a class="btn-wa" href="https://wa.me/61424485214" data-wa target="_blank" rel="noopener"><svg class="i-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z"/><path d="M9.1 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.8-.7-5-2.9-5.7-5.7-.2-.7 0-1.5.4-2.1Z"/></svg>Chat on WhatsApp</a>
+      <a class="btn-ln" href="tel:+61424485214"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.5 6.5l1.3-1.9 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>Call +61 424 485 214</a>
+      <a class="btn-q" href="#services" data-book="">Request a quote</a>
+    </div>
+  </div>
+  <footer class="bk-foot"><span>Connect Job · Home services<span data-area-foot></span></span><a href="#top" data-go="top">Back to the start ↑</a></footer>
+</section>
+</main>
 
 <div class="fp" id="fp" hidden>
   <div class="fp-veil" data-close></div>
-  <aside class="fp-panel" role="dialog" aria-modal="true" aria-labelledby="fpTitle">
+  <div class="fp-panel" role="dialog" aria-modal="true" aria-labelledby="fpTitle">
     <header class="fp-head">
-      <div><p class="bk-kick" id="fpKick">Request</p><h2 id="fpTitle">Cleaning</h2></div>
+      <div class="fp-ht">
+        <p class="bk-kick" id="fpKick">Request a quote</p>
+        <h2 id="fpTitle">Cleaning</h2>
+        <ol class="fp-steps" id="fpSteps" aria-label="Steps"><li class="on" aria-current="step">Your request</li><li>Details</li><li>Send on WhatsApp</li></ol>
+      </div>
       <button type="button" class="fp-x" data-close aria-label="Close the form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <form class="fp-form" id="fpForm" novalidate>
+      <div class="fp-errs" id="fpErrs" role="alert" tabindex="-1" hidden></div>
       <div id="fpBody"></div>
-      <p class="bk-err" id="fpErr" role="alert"></p>
-      <div class="fp-send"><button type="submit" class="bk-next">Send on WhatsApp</button><span>Opens WhatsApp with your request written out. Just press send.</span></div>
+      <div class="fp-next" id="fpNext"></div>
+      <div class="fp-send"><button type="submit" class="btn-q" id="fpGo">Continue</button><button type="button" class="fp-back" id="fpBack" hidden>Back</button></div>
     </form>
     <div class="fp-done" id="fpDone" tabindex="-1" hidden>
-      <p class="bk-kick">Request ready</p>
-      <h3 id="fpThanks">Thanks.</h3>
-      <dl class="bk-sum" id="fpSum"></dl>
-      <div class="bk-after"><a class="bk-next bk-wa" id="fpWa" href="https://wa.me/61424485214" target="_blank" rel="noopener">Open WhatsApp</a><button type="button" class="bk-back show" data-close>Close</button></div>
+      <p class="bk-kick fp-state">Not sent yet</p>
+      <h3>Finish in WhatsApp</h3>
+      <p class="fp-lead" id="fpLead">Your request is written out in WhatsApp. Press send there to send it to us.</p>
+      <ol class="fp-track" aria-label="Where your request is">
+        <li class="ok">You filled in the request</li>
+        <li class="ok">We prepared the message</li>
+        <li class="now" id="trkOpen">WhatsApp opened with the message</li>
+        <li>You press send in WhatsApp</li>
+        <li>We reply to talk through the quote and the next steps</li>
+      </ol>
+      <p class="fp-small">Didn’t WhatsApp open? Some browsers block new tabs. Use the button below.</p>
+      <div class="fp-acts"><a class="btn-q" id="fpWa" href="https://wa.me/61424485214" target="_blank" rel="noopener">Open WhatsApp with my message</a><button type="button" class="btn-ln" id="fpCopy">Copy the message</button></div>
+      <p class="fp-small" id="fpCopied" role="status" aria-live="polite"></p>
+      <details class="fp-msg"><summary>See the message</summary><pre id="fpMsg"></pre></details>
+      <div class="fp-acts fp-acts2"><button type="button" class="fp-back" id="fpEdit">Edit my request</button><button type="button" class="fp-back" data-close>Close</button></div>
     </div>
-  </aside>
+  </div>
 </div>
-
 
 <script>
 (() => {
@@ -790,6 +1059,24 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try { history.scrollRestoration = 'manual'; } catch (e) {}
+const html = document.documentElement;
+/* ---- the facts the page shows. Leave area and response empty until they are confirmed: the page then says nothing about them. ---- */
+const CJ = {
+  whatsapp: '61424485214',           // WhatsApp and phone, as configured for the project
+  phone: '+61424485214',
+  phoneLabel: '+61 424 485 214',
+  area: '',                          // e.g. 'Sunshine Coast' (not confirmed yet)
+  response: ''                       // e.g. 'We reply within one business day' (not confirmed yet)
+};
+const waLink = text => 'https://wa.me/' + CJ.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink("Hi Connect Job, I'd like to ask about a job at home."); });
+if (CJ.area) {
+  document.querySelectorAll('[data-area]').forEach(el => { el.textContent = ' · ' + CJ.area; el.hidden = false; });
+  document.querySelectorAll('[data-area-text]').forEach(el => { el.textContent = CJ.area + '. Not sure if your suburb is included? Ask us on WhatsApp.'; });
+  document.querySelectorAll('[data-area-foot]').forEach(el => { el.textContent = ' · ' + CJ.area; });
+}
+if (CJ.response) document.querySelectorAll('[data-response]').forEach(el => { el.textContent = ' ' + CJ.response + '.'; el.hidden = false; });
+const GH = () => (document.getElementById('gh') || {}).offsetHeight || 0;
 
 /* ---- smooth scrolling that any wheel, touch or key press takes back ---- */
 const locks = 0;
@@ -817,26 +1104,66 @@ addEventListener('keydown', e => { if ([' ', 'PageUp', 'PageDown', 'ArrowUp', 'A
 const teamEl = $('#team');
 
 /* =========================================================
+   PART 0a · The opening layer: a circle opens in the white onto the house. Plain script, so it works with or without the 3D hands.
+   ========================================================= */
+const Intro = (() => {
+  const tour = $('#top'), stage = tour.querySelector('.tr-stage'), layer = $('#intro'), canvas = $('#sfScene'), still = $('#sfStill');
+  const INTRO = +tour.dataset.intro || 1;
+  const smooth = (x, a, b) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  let sp = 0, opened = false, was = -1;
+  function frame() {
+    const r = tour.getBoundingClientRect();
+    const s = clamp(-r.top / (INTRO * innerHeight));
+    sp += (s - sp) * (RM ? 1 : .16); if (Math.abs(s - sp) < .0005) sp = s;
+    window.__introP = sp;
+    if (sp === was) return; was = sp;
+    const diag = Math.hypot(stage.clientWidth, stage.clientHeight);
+    const open = RM ? (s > .5 ? 1 : 0) : smooth(sp, .12, .92);
+    layer.style.setProperty('--hole', (open * open * diag * .62).toFixed(1) + 'px');
+    layer.style.setProperty('--fade', (1 - smooth(sp, .02, .4)).toFixed(3));
+    layer.classList.toggle('through', sp > .8);
+    const done = sp > .985;
+    layer.classList.toggle('gone', done); canvas.classList.toggle('gone', done); still.classList.toggle('gone', done);
+    still.style.opacity = (1 - smooth(sp, 0, .6)).toFixed(3);
+    if (!opened && sp > .5) { opened = true; window.__cvStart && window.__cvStart(); }
+  }
+  const end = () => tour.offsetTop + Math.round(INTRO * innerHeight) + 2;
+  $('#sfSkip').addEventListener('click', () => { glide(end(), .6); });
+  /* the 3D hands are a bonus: no WebGL, a failed library, a model that never arrives, all fall back to a still picture */
+  const has3D = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
+  function fallback(why) {
+    if (html.classList.contains('no3d') || window.__introReady) return;
+    html.classList.add('no3d'); still.src = 'intro/hands.webp'; still.hidden = false; canvas.classList.remove('ready');
+    window.__introWhy = why || 'timeout';
+  }
+  window.__introFail = fallback;
+  const slow = (() => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))); })();
+  if (!has3D) fallback('no-webgl'); else if (slow) fallback('slow-connection');
+  else {
+    setTimeout(() => fallback('timeout'), 9000);
+    // the 3D module only starts when it has a chance; if the library itself fails to load, the timeout above shows the still
+    addEventListener('DOMContentLoaded', () => {
+      const src = document.getElementById('cj3d'); if (!src) return;
+      const m = document.createElement('script'); m.type = 'module'; m.textContent = src.textContent;
+      m.onerror = () => fallback('library-error'); document.body.append(m);
+    });
+  }
+  return { frame, end };
+})();
+
+/* =========================================================
    PART 2 · The team (one line into the distance; the page scroll walks it forward)
    ========================================================= */
 /* One entry per person, front of the line first. Cut-outs live in pros/<key>-stand.webp, service photos in tools/<slug>.webp */
 const PROS = [
   { key: 'cleaner', trade: 'Cleaning', who: 'the cleaner', g: 'f', say: "Tell me which rooms, and I'll leave them spotless.", items: [['Regular Home Clean', 'bucket'], ['Deep & End of Lease Clean', 'vacuum']] },
-  { key: 'gardener', trade: 'Garden', who: 'the gardener', g: 'm', say: "Lawns, hedges, garden beds. Show me the yard and I'll take it from there.", items: [['Lawns & Hedges', 'mower'], ['Garden Clean-Up', 'can']] },
   { key: 'carpenter', trade: 'Carpentry', who: 'the carpenter', g: 'm', say: "Decks, doors, shelves. If it's timber, I'll build it or fix it.", items: [['Decks & Timber Repairs', 'hammer'], ['Doors & Shelving', 'drill']] },
-  { key: 'electrician', trade: 'Electrical', who: 'the electrician', g: 'f', say: "Lights, power points, switchboards. If it has a wire, it's my job.", items: [['Lights & Power Points', 'lamp'], ['Faults & Switchboards', 'meter']] },
-  { key: 'plumber', trade: 'Plumbing', who: 'the plumber', g: 'm', say: "Leaks, taps, blocked drains. I'll have the water running right again.", items: [['Taps & Leaks', 'tap'], ['Blocked Drains', 'wrench']] },
-  { key: 'painter', trade: 'Painting', who: 'the painter', g: 'f', say: 'One room or the whole house. Clean lines, and no mess left behind.', items: [['Interior Painting', 'roller'], ['Exterior Painting', 'tin']] },
-  { key: 'handyman', trade: 'Odd jobs', who: 'the handyman', g: 'm', say: 'All the small jobs on your list, done in one visit.', items: [['Small Repairs', 'toolbox'], ['Hanging & Assembly', 'level']] }
+  { key: 'painter', trade: 'Painting', who: 'the painter', g: 'f', say: 'One room or the whole house. Clean lines, and no mess left behind.', items: [['Interior Painting', 'roller'], ['Exterior Painting', 'tin']] }
 ];
 const DOES = {
   cleaner: ['Regular home cleans', 'Deep cleans', 'End of lease cleans', 'Ovens, windows and the extras'],
-  gardener: ['Mowing and edging', 'Hedges and pruning', 'Garden beds and weeding', 'Green waste taken away'],
   carpenter: ['Decks and timber repairs', 'Doors, hinges and locks', 'Shelving and built-ins', 'Skirting and trims'],
-  electrician: ['Lights and downlights', 'Power points and switches', 'Fault finding', 'Switchboards and ceiling fans'],
-  plumber: ['Leaking taps and toilets', 'Blocked drains', 'Hot water systems', 'Kitchen and bathroom fittings'],
-  painter: ['Rooms and ceilings', 'Outside walls and trims', 'Doors and fences', 'Patching and prep'],
-  handyman: ['Small repairs', 'Pictures, mirrors and TVs hung', 'Flat-pack assembly', 'Gutters and odd jobs']
+  painter: ['Rooms and ceilings', 'Outside walls and trims', 'Doors and fences', 'Patching and prep']
 };
 
 /* =========================================================
@@ -879,14 +1206,17 @@ const Tour = (() => {
   const sec = $('#top'), cv = $('#trCanvas'), ctx = cv.getContext('2d', { alpha: false });
   const blocks = [...sec.querySelectorAll('.tr-b')].map(el => ({ el, de: +el.dataset.de }));
   // scroll position (screens from the top of the tour) -> second of film. More scroll where the camera moves fastest.
-  const K = .62, DUR = 15;
+  const K = .42, DUR = 15;
   const STOPS = [[0, 0], [.35, 0], [1.12, 1], [2.35, 2], [3.74, 3], [4.71, 4], [5.65, 5], [6.37, 6], [7.35, 7], [8.5, 8], [9.53, 9], [10.57, 10], [11.88, 11], [13.23, 12], [14.16, 13], [14.88, 14], [15.6, 15], [16.4, 15]].map(([y, t]) => [y * K, t]);
   const END = STOPS[STOPS.length - 1][0];
   const INTRO = +sec.dataset.intro || 0;
   sec.style.setProperty('--tr-screens', (END + 1 + INTRO).toFixed(2));
-  const base = matchMedia('(orientation: portrait) and (max-width: 900px)').matches ? 'tour/mobile' : 'tour/desktop';
-  const TOTAL = 360, FPS = 24;
-  const imgs = new Array(TOTAL); let asked = 0, drawn = -1, loaded = 0, started = false;
+  const small = matchMedia('(orientation: portrait) and (max-width: 900px)').matches;
+  const base = small ? 'tour/mobile' : 'tour/desktop';
+  const conn = navigator.connection || {}, slow = !!(conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || ''));
+  const TOTAL = 360, FPS = 24, STRIDE = slow ? 4 : small ? 2 : 1;      // phones get every second frame, slow links every fourth
+  const imgs = new Array(TOTAL), state = new Uint8Array(TOTAL); let asked = 0, drawn = -1, loaded = 0, started = false;
+  const WANT = []; for (let i = 0; i < TOTAL; i += STRIDE) WANT.push(i); if (WANT[WANT.length - 1] !== TOTAL - 1) WANT.push(TOTAL - 1);
 
   const targetAt = y => { if (y <= 0) return 0; for (let k = 1; k < STOPS.length; k++) { const [y1, t1] = STOPS[k]; if (y <= y1) { const [y0, t0] = STOPS[k - 1]; return t0 + (y - y0) / (y1 - y0) * (t1 - t0); } } return DUR; };
   const nearest = i => { for (let d = 0; d < TOTAL; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; } return -1; };
@@ -911,15 +1241,33 @@ const Tour = (() => {
   new ResizeObserver(size).observe(cv);
   const url = i => base + '/' + String(i + 1).padStart(4, '0') + '.webp';
   const load = i => new Promise(ok => {
+    state[i] = 1;
     const im = new Image(); im.src = url(i);
-    im.decode().then(() => { imgs[i] = im; loaded++; }, () => {}).finally(() => { if (Math.abs(i - asked) < Math.abs(drawn - asked)) { drawn = -1; show(asked); } ok(); });
+    im.decode().then(() => { imgs[i] = im; loaded++; }, () => { state[i] = 0; }).finally(() => { if (Math.abs(i - asked) < Math.abs(drawn - asked)) { drawn = -1; show(asked); } ok(); });
   });
-  async function start() {                                // coarse to fine, so scrolling early never stalls
+  /* the next frame to fetch: what is just ahead of the camera first, then a coarse pass over the whole film, then the rest */
+  function next() {
+    const a = Math.round(asked); let best = -1, score = 1e9;
+    for (let n = 0; n < WANT.length; n++) {
+      const i = WANT[n]; if (state[i]) continue;
+      const d = i - a, dist = d >= 0 ? d : -d * 1.6;
+      const sc = dist <= 40 ? dist : (n % 8 === 0 ? 1000 + dist : (slow ? 1e8 : 5000 + dist));
+      if (sc < score) { score = sc; best = i; }
+    }
+    return score >= 1e8 ? -1 : best;
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function start() {
     if (started) return; started = true; size();
     await load(0); show(asked);
-    const order = [TOTAL - 1], seen = new Set([0, TOTAL - 1]);
-    for (let step = 16; step >= 1; step /= 2) for (let i = 0; i < TOTAL; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
-    for (let n = 0; n < 6; n++) (async () => { for (let i; (i = order.shift()) !== undefined;) await load(i); })();
+    const workers = small || slow ? 3 : 6;
+    for (let n = 0; n < workers; n++) (async () => {
+      for (;;) {
+        const i = next();
+        if (i < 0) { if (WANT.every(k => state[k] && imgs[k])) return; await wait(300); continue; }
+        await load(i);
+      }
+    })();
   }
 
   let t = 0, last = 0, cur = -2;
@@ -936,13 +1284,13 @@ const Tour = (() => {
     const goal = targetAt(-r.top / innerHeight - INTRO);
     if (RM) { let s = 0; blocks.forEach(b => { if (goal >= b.de - .04) s = b.de; }); t = Math.min(DUR, s + .3); }
     else {
-      const d = goal - t, cap = 2.6 * dt / 1000;                 // the film chases the scroll, never faster than 2.6 s of film per second
+      const d = goal - t, cap = 3.4 * dt / 1000;                 // the film chases the scroll, never faster than 3.4 s of film per second
       t += clamp(d * (1 - Math.exp(-dt * .011)), -cap * 2, cap);
       if (Math.abs(goal - t) < .002) t = goal;
     }
     show(t * FPS); setBlock(now);
   }
-  return { frame, start, layout: size, _dbg: () => ({ t: +t.toFixed(2), loaded, cur }) };
+  return { frame, start, layout: size, _dbg: () => ({ t: +t.toFixed(2), loaded, cur, stride: STRIDE, want: WANT.length }) };
 })();
 
 const Line = (() => {
@@ -977,7 +1325,7 @@ const Line = (() => {
   let W = 0, H = 0, base = 0, cardS = 0, side = false, dirty = true, p = 0, target = 0, last = 0, STEP = 600, cur = -1;
   const top = () => mv.offsetTop, maxP = N - 1;
   function size() {
-    STEP = Math.max(320, Math.round(innerHeight * .7));
+    STEP = Math.max(280, Math.round(innerHeight * .5));
     mv.style.height = 'calc(100svh + ' + (maxP * STEP) + 'px)';
     W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
     base = H * 1.2; side = innerWidth <= 820;
@@ -993,8 +1341,7 @@ const Line = (() => {
     const P = PROS[i];
     sayEl.classList.add('swap');
     setTimeout(() => { sayEl.textContent = '“' + P.say + '”'; sayEl.classList.remove('swap'); }, cur < 0 ? 0 : 180);
-    hearTxt.textContent = 'Hear ' + P.who; book.textContent = 'Book ' + P.who;
-    book.href = 'mailto:?subject=' + encodeURIComponent('Connect Job: a job for ' + P.who);
+    hearTxt.textContent = 'Hear ' + P.who; book.textContent = 'Request a quote'; book.dataset.book = P.key;
     [...tradesEl.children].forEach((b, k) => b.classList.toggle('on', k === i));
   }
   function paintLine() {
@@ -1111,7 +1458,7 @@ const Line = (() => {
     mNo.textContent = 'No. ' + String(k + 1).padStart(2, '0'); mTrade.textContent = P.trade;
     mName.textContent = cap(P.who);
     mDo.innerHTML = (DOES[P.key] || []).map(t => '<li>' + t + '</li>').join('');
-    mBook.dataset.book = P.key; mBook.textContent = 'Book ' + P.who;
+    mBook.dataset.book = P.key; mBook.textContent = 'Request a ' + P.trade.toLowerCase() + ' quote';
     mNext.textContent = 'Meet ' + nx.who; mNext.dataset.to = (k + 1) % N;
     type('“' + P.say + '”');
     mEl.classList.add('in');
@@ -1153,50 +1500,30 @@ const Line = (() => {
 })();
 
 /* =========================================================
-   PART 3 · Book a job: a list of services; each opens its own form in a side panel
+   PART 3 · Request a quote: a list of services; each opens a short form in a side panel.
+   Step 1 asks only what we need to start. Step 2 is optional detail. Step 3 hands over to WhatsApp, where the person presses send.
    ========================================================= */
-const WHATSAPP = '61424485214';   // Connect Job's WhatsApp: every request is sent here
 const Book = (() => {
-  // field: [kind, name, label, options | placeholder, flags]   kind: one | many | text | num | area | date   flags: 'opt' (optional), 'wide'
+  // field: [kind, name, label, options | placeholder]   kind: one | many | text | num | area | date
   const PROPERTY = ['one', 'property', 'Type of property', ['House', 'Apartment', 'Townhouse', 'Office or shop']];
-  const URGENCY = ['one', 'urgency', 'How urgent is it?', ['Emergency, it is unsafe or not working', 'Within 48 hours', 'This week', 'Whenever suits']];
   const WHO = ['one', 'occupant', 'You are the', ['Owner', 'Tenant', 'Property manager']];
   const STOREYS = ['one', 'storeys', 'Storeys', ['1', '2', '3+']];
-  const ACCESS = ['one', 'access', 'How do we get in?', ["I'll be home", 'Key or lockbox', 'Real estate agent']];
+  const AGE = ['one', 'age', 'Age of the building', ['Before 1980', '1980 to 2000', 'After 2000', 'Not sure']];
   const F = {
-    cleaner: { label: 'Cleaning', who: 'the cleaner', blurb: 'Regular, deep and end-of-lease cleans', sections: [
-      ['The home', [PROPERTY, ['one', 'bedrooms', 'Bedrooms', ['Studio', '1', '2', '3', '4', '5', '6+']], ['one', 'bathrooms', 'Bathrooms', ['1', '2', '3', '4', '5+']], ['one', 'living', 'Living areas', ['1', '2', '3+']], STOREYS, ['num', 'size', 'Approximate size, m²', 'e.g. 180', 'opt']]],
+    cleaner: { label: 'Cleaning', blurb: 'Regular, deep and end-of-lease cleans', hint: 'e.g. 3-bedroom house, end of lease clean, oven and windows too', details: [
+      ['The home', [PROPERTY, ['one', 'bedrooms', 'Bedrooms', ['Studio', '1', '2', '3', '4', '5', '6+']], ['one', 'bathrooms', 'Bathrooms', ['1', '2', '3', '4', '5+']], ['one', 'living', 'Living areas', ['1', '2', '3+']], STOREYS, ['num', 'size', 'Approximate size, m²', 'e.g. 180']]],
       ['The clean', [['one', 'clean_type', 'Type of clean', ['Regular clean', 'Deep clean', 'End of lease / bond', 'Moving in', 'After renovation', 'Airbnb turnover']],
-        ['many', 'extras', 'Extras', ['Inside oven', 'Inside fridge', 'Inside windows', 'Outside windows', 'Walls and marks', 'Blinds', 'Balcony or patio', 'Garage', 'Carpet steam clean'], 'opt'],
+        ['many', 'extras', 'Extras', ['Inside oven', 'Inside fridge', 'Inside windows', 'Outside windows', 'Walls and marks', 'Blinds', 'Balcony or patio', 'Garage', 'Carpet steam clean']],
         ['one', 'condition', 'How is it now?', ['Light, kept tidy', 'Average', 'Needs a lot of work']],
         ['one', 'frequency', 'How often?', ['Just once', 'Weekly', 'Fortnightly', 'Monthly']],
         ['one', 'pets', 'Pets at home', ['No pets', 'Dog', 'Cat', 'Other']],
-        ['one', 'supplies', 'Cleaning products', ['Bring everything', 'I have my own']]]]] },
-    electrician: { label: 'Electrical', who: 'the electrician', blurb: 'Lights, power points, faults and switchboards', sections: [
-      ['The job', [['many', 'electrical_job', 'What needs doing?', ['Lights or downlights', 'Power points or USB', 'Fault, tripping or no power', 'Switchboard', 'Smoke alarms', 'Ceiling fans', 'Outdoor lighting', 'Oven or cooktop install', 'Safety inspection', 'Something else']],
-        ['num', 'items', 'How many items?', 'e.g. 6 downlights', 'opt'], URGENCY,
-        ['area', 'describe', 'Describe the job or the problem', 'What happens, where in the house, when it started…', 'wide']]],
-      ['The property', [PROPERTY, ['one', 'age', 'Age of the building', ['Before 1980', '1980 to 2000', 'After 2000', 'Not sure']], STOREYS, ['one', 'roof', 'Roof space access', ['Easy', 'Tight', 'None', 'Not sure']], WHO]]] },
-    plumber: { label: 'Plumbing', who: 'the plumber', blurb: 'Leaks, blocked drains, toilets and hot water', sections: [
-      ['The job', [['many', 'plumbing_job', 'What needs doing?', ['Leaking tap', 'Blocked drain or sink', 'Blocked toilet', 'Toilet repair or replace', 'Burst pipe or leak', 'Hot water', 'Gas fitting', 'Bathroom or kitchen fit-off', 'Something else']],
-        ['many', 'where', 'Where in the house?', ['Kitchen', 'Bathroom', 'Laundry', 'Toilet', 'Outside']], URGENCY,
-        ['one', 'water_off', 'Is the water turned off now?', ['Yes', 'No', 'Not sure']],
-        ['one', 'hot_water', 'Hot water system', ['Electric', 'Gas', 'Solar', 'Heat pump', 'Not sure'], 'opt'],
-        ['area', 'describe', 'Describe the problem', 'What you can see or hear, how long it has been happening…', 'wide']]],
-      ['The property', [PROPERTY, ['one', 'age', 'Age of the building', ['Before 1980', '1980 to 2000', 'After 2000', 'Not sure']], WHO]]] },
-    gardener: { label: 'Garden', who: 'the gardener', blurb: 'Lawns, hedges, weeding and clean-ups', sections: [
-      ['The yard', [PROPERTY, ['one', 'yard_size', 'Size of the yard', ['Small, under 100 m²', 'Medium, 100 to 400 m²', 'Large, 400 to 1,000 m²', 'Acreage']], ['one', 'part', 'Which part?', ['Front', 'Back', 'Both']], ['one', 'yard_access', 'Access to the yard', ['Side gate', 'Through the house', 'Open from the street']]]],
-      ['The work', [['many', 'garden_work', 'What needs doing?', ['Mowing', 'Edging', 'Hedges and pruning', 'Weeding', 'Mulching', 'Planting', 'Garden clean-up', 'Lawn care and fertilising']],
-        ['one', 'green_waste', 'Green waste', ['Take it away', 'Leave it on site', 'There won’t be much']],
-        ['one', 'frequency', 'How often?', ['Just once', 'Weekly', 'Fortnightly', 'Monthly']],
-        ['area', 'describe', 'Anything we should know?', 'Trees, slopes, dogs in the yard…', 'opt wide']]]] },
-    carpenter: { label: 'Carpentry', who: 'the carpenter', blurb: 'Decks, doors, shelving and timber repairs', sections: [
+        ['one', 'supplies', 'Cleaning products', ['Please bring them', 'I have my own']]]]] },
+    carpenter: { label: 'Carpentry', blurb: 'Decks, doors, shelving and timber repairs', hint: 'e.g. replace 4 rotten deck boards, rehang a bedroom door', details: [
       ['The job', [['many', 'carpentry_job', 'What needs doing?', ['Deck build or repair', 'Doors hung or repaired', 'Built-in wardrobe or shelving', 'Skirting and architraves', 'Fence or gate', 'Pergola', 'Timber repairs', 'Something else']],
-        ['one', 'in_out', 'Inside or outside?', ['Inside', 'Outside', 'Both']], ['text', 'measure', 'Rough size', 'e.g. 4 m x 3 m deck, 2 doors', 'opt'],
-        ['one', 'materials', 'Materials', ['I have them', 'Please supply them', 'Not sure yet']],
-        ['area', 'describe', 'Describe the job', 'What you want built or fixed, the finish you have in mind…', 'wide']]],
+        ['one', 'in_out', 'Inside or outside?', ['Inside', 'Outside', 'Both']], ['text', 'measure', 'Rough size', 'e.g. 4 m x 3 m deck, 2 doors'],
+        ['one', 'materials', 'Materials', ['I have them', 'Please supply them', 'Not sure yet']]]],
       ['The property', [PROPERTY, WHO]]] },
-    painter: { label: 'Painting', who: 'the painter', blurb: 'Inside and outside, one room or the whole house', sections: [
+    painter: { label: 'Painting', blurb: 'Inside and outside, one room or the whole house', hint: 'e.g. 3 bedrooms and the hallway, walls and ceilings, same colour', details: [
       ['The job', [['one', 'paint_where', 'Inside or outside?', ['Inside', 'Outside', 'Both']],
         ['many', 'paint_what', 'What to paint', ['Walls', 'Ceilings', 'Doors', 'Trims and skirting', 'Exterior walls', 'Fences', 'Deck', 'Roof']],
         ['one', 'rooms', 'How much?', ['One room', '2 to 3 rooms', '4 to 6 rooms', 'The whole house']], STOREYS,
@@ -1204,151 +1531,252 @@ const Book = (() => {
         ['one', 'colour', 'Colours', ['Same colour', 'New colour', 'Not decided']],
         ['one', 'furnished', 'Will the rooms be', ['Furnished', 'Empty']]]],
       ['The property', [PROPERTY, WHO]]] },
-    handyman: { label: 'Odd jobs', who: 'the handyman', blurb: 'The small jobs on your list, in one visit', sections: [
-      ['The list', [['many', 'odd_jobs', 'What is on the list?', ['Hang pictures, mirrors or TV', 'Assemble furniture', 'Fix doors, locks or handles', 'Patch holes in walls', 'Gutter cleaning', 'Silicone and caulking', 'Curtain rails or blinds', 'Something else']],
-        ['area', 'describe', 'Write the list', 'One job per line…', 'wide'],
-        ['one', 'duration', 'Roughly how long?', ['An hour or two', 'Half a day', 'A full day', 'Not sure']],
-        ['one', 'parts', 'Parts and fixings', ['I have them', 'Please bring them', 'Not sure']]]],
-      ['The property', [PROPERTY]]] }
   };
-  const TAIL = [
-    ['Address', [['text', 'street', 'Street address', 'e.g. 12 Ocean Street', 'wide'], ['text', 'suburb', 'Suburb', 'e.g. Mooloolaba'], ['text', 'postcode', 'Postcode', 'e.g. 4557'], ACCESS, ['text', 'access_notes', 'Gate code, parking or other notes', '', 'opt']]],
-    ['When', [['date', 'date', 'Preferred date'], ['one', 'time', 'Best time', ['Morning', 'Afternoon', 'Any time']], ['one', 'flexible', 'Is the date flexible?', ['Yes', 'No']]]],
-    ['Your details', [['text', 'name', 'Name', ''], ['text', 'phone', 'Mobile', '04xx xxx xxx'], ['text', 'email', 'Email', '', 'opt'], ['one', 'contact', 'Contact me by', ['WhatsApp', 'Phone call', 'Email']]]]
-  ];
-  const ORDER = ['cleaner', 'gardener', 'electrician', 'plumber', 'carpenter', 'painter', 'handyman'];
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const ADDRESS = ['Address and access', [['text', 'street', 'Street address', 'e.g. 12 Smith Street'], ['one', 'access', 'How do we get in?', ["I'll be home", 'Key or lockbox', 'Real estate agent']], ['text', 'access_notes', 'Gate code, parking or other notes', '']]];
+  const ORDER = ['cleaner', 'carpenter', 'painter'];
+  const WHEN = ['As soon as possible', 'Within a week', 'Within two weeks', 'On a set date', 'Flexible, to be arranged'];
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-  // the list of services
-  $('#bkList').innerHTML = ORDER.map((k, i) => '<li><button type="button" data-open="' + k + '"><em>' + String(i + 1).padStart(2, '0') + '</em><span><b>' + F[k].label + '</b><small>' + F[k].blurb + '</small></span><i>Start</i></button></li>').join('');
+  // the list of services: each row says what it does
+  $('#bkList').innerHTML = ORDER.map((k, i) => '<li><button type="button" data-open="' + k + '"><em aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</em><span><b>' + F[k].label + '</b><small>' + F[k].blurb + '</small></span><i>Request a quote</i></button></li>').join('');
 
-  const fp = $('#fp'), form = $('#fpForm'), body = $('#fpBody'), err = $('#fpErr'), done = $('#fpDone');
-  let cur = null, opener = null;
-  function field([kind, name, label, opts, flags = '']) {
-    const opt = flags.includes('opt'), tag = opt ? ' <em>optional</em>' : '', wide = flags.includes('wide') || kind === 'one' || kind === 'many';
-    const attrs = ' data-name="' + name + '"' + (opt ? '' : ' data-req="1"');
-    if (kind === 'one' || kind === 'many') {
-      return '<div class="bk-q' + (wide ? ' fp-wide' : '') + '"' + attrs + ' data-kind="' + kind + '" style="grid-column:1/-1"><p>' + esc(label) + (kind === 'many' ? ' <em>choose any</em>' : '') + tag + '</p><div class="bk-opts' + (kind === 'many' ? ' fp-check' : '') + '">' +
-        opts.map(o => '<label><input type="' + (kind === 'many' ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>').join('') + '</div></div>';
-    }
-    const ac = { street: 'street-address', suburb: 'address-level2', postcode: 'postal-code', name: 'name', phone: 'tel', email: 'email' }[name];
+  const fp = $('#fp'), panel = fp.querySelector('.fp-panel'), form = $('#fpForm'), body = $('#fpBody'), errs = $('#fpErrs'), done = $('#fpDone');
+  const go = $('#fpGo'), back = $('#fpBack'), nextEl = $('#fpNext'), stepsEl = $('#fpSteps');
+  let cur = null, opener = null, step = 1, saved = {}, lastMsg = '';
+
+  const req = '<abbr class="fp-req" title="required" aria-hidden="true">*</abbr>';
+  const optTag = ' <em class="fp-opt">optional</em>';
+  function choice(kind, name, label, opts, required) {
+    const id = 'q-' + name;
+    return '<fieldset class="bk-q" data-name="' + name + '"' + (required ? ' data-req="1"' : '') + ' aria-describedby="e-' + name + '"><legend id="' + id + '">' + esc(label) + (required ? req : optTag) + (kind === 'many' ? ' <em class="fp-opt">choose any</em>' : '') + '</legend><div class="bk-opts' + (kind === 'many' ? ' fp-check' : '') + '">' +
+      opts.map(o => '<label><input type="' + (kind === 'many' ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + esc(o) + '"' + (required && kind === 'one' ? ' required' : '') + '><span>' + esc(o) + '</span></label>').join('') + '</div><p class="fp-msg" id="e-' + name + '"></p></fieldset>';
+  }
+  function input(kind, name, label, ph, required, extra = '') {
+    const ac = { street: 'street-address', suburb: 'address-level2', name: 'name', phone: 'tel', email: 'email' }[name];
     const type = kind === 'num' ? 'number' : kind === 'date' ? 'date' : name === 'phone' ? 'tel' : name === 'email' ? 'email' : 'text';
-    const input = kind === 'area' ? '<textarea name="' + name + '" rows="3" placeholder="' + esc(opts || '') + '"></textarea>'
-      : '<input type="' + type + '" name="' + name + '"' + (ac ? ' autocomplete="' + ac + '"' : '') + (kind === 'num' ? ' min="0" inputmode="numeric"' : '') + (opts ? ' placeholder="' + esc(opts) + '"' : '') + '>';
-    return '<label class="bk-field"' + attrs + (flags.includes('wide') ? ' style="grid-column:1/-1"' : '') + '><span>' + esc(label) + tag + '</span>' + input + '</label>';
+    const a = ' id="f-' + name + '" name="' + name + '" aria-describedby="e-' + name + '"' + (required ? ' required aria-required="true"' : '') + (ph ? ' placeholder="' + esc(ph) + '"' : '');
+    const el = kind === 'area' ? '<textarea' + a + ' rows="3"></textarea>' : '<input type="' + type + '"' + a + (ac ? ' autocomplete="' + ac + '"' : '') + (kind === 'num' ? ' min="0" inputmode="numeric"' : '') + (name === 'phone' ? ' inputmode="tel"' : '') + '>';
+    return '<div class="bk-field" data-name="' + name + '"' + (required ? ' data-req="1"' : '') + extra + '><label for="f-' + name + '"><span>' + esc(label) + (required ? req : optTag) + '</span></label>' + el + '<p class="fp-msg" id="e-' + name + '"></p></div>';
   }
-  function render(k) {
-    const secs = F[k].sections.concat(TAIL);
-    body.innerHTML = secs.map(([title, fields], i) => '<fieldset class="fp-sec"><legend><em>' + String(i + 1).padStart(2, '0') + '</em>' + esc(title) + '</legend><div class="fp-grid">' + fields.map(field).join('') + '</div></fieldset>').join('');
-    const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
-    form.date.min = t.toISOString().slice(0, 10);
-    form.querySelector('input[name=contact][value=WhatsApp]').checked = true;
+  function detailField([kind, name, label, opts]) { return kind === 'one' || kind === 'many' ? choice(kind, name, label, opts, false) : input(kind, name, label, opts, false); }
+
+  function stepOne() {
+    const c = F[cur];
+    return '<p class="fp-intro">Just the basics to get started. Fields marked ' + req.replace(' aria-hidden="true"', '') + ' are required.</p>' +
+      '<div class="fp-grid">' +
+      choice('one', 'service', 'Service', ORDER.map(k => F[k].label), true) +
+      input('text', 'suburb', 'Suburb or postcode', 'e.g. Paddington 4064', true) +
+      input('area', 'describe', 'What needs doing?', c.hint, true, ' style="grid-column:1/-1"') +
+      choice('one', 'when', 'When do you need it?', WHEN, true) +
+      input('date', 'date', 'Which date?', '', false, ' hidden style="grid-column:1/-1"') +
+      input('text', 'name', 'Your name', '', true) +
+      input('text', 'phone', 'Mobile', '04xx xxx xxx', true) +
+      choice('one', 'contact', 'Reply to me by', ['WhatsApp', 'Phone call', 'Email'], true) +
+      input('text', 'email', 'Email', 'you@example.com', false, ' style="grid-column:1/-1"') +
+      '</div>';
   }
+  function stepTwo() {
+    const c = F[cur];
+    return '<p class="fp-intro">Everything here is optional. It helps us quote without too many questions. Skip anything you’re not sure about.</p>' +
+      c.details.concat([ADDRESS]).map(([title, fields]) => '<div class="fp-sec"><h3>' + esc(title) + '</h3><div class="fp-grid">' + fields.map(detailField).join('') + '</div></div>').join('');
+  }
+  // remember answers across steps and service changes
+  function keep() { const d = new FormData(form); for (const k of new Set([...d.keys()])) saved[k] = d.getAll(k).map(String); form.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(i => { if (!d.getAll(i.name).length) saved[i.name] = []; }); }
+  function restore() {
+    form.querySelectorAll('[name]').forEach(el => {
+      const v = saved[el.name]; if (!v) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = v.includes(el.value); else el.value = v[0] || '';
+    });
+  }
+  function syncStep1() {
+    if (step !== 1) return;
+    const set = form.querySelector('input[name=when]:checked'), dateBox = form.querySelector('[data-name=date]');
+    const needDate = !!set && set.value === 'On a set date';
+    dateBox.hidden = !needDate; dateBox.toggleAttribute('data-req', needDate); form.elements.namedItem('date').required = needDate;
+    dateBox.querySelector('label span').innerHTML = 'Which date?' + (needDate ? req : '');
+    const byEmail = (form.querySelector('input[name=contact]:checked') || {}).value === 'Email', em = form.querySelector('[data-name=email]');
+    em.toggleAttribute('data-req', byEmail); form.elements.namedItem('email').required = byEmail;
+    em.querySelector('label span').innerHTML = 'Email' + (byEmail ? req + ' <em class="fp-opt">needed for email replies</em>' : optTag);
+    const svc = form.querySelector('input[name=service]:checked');
+    if (svc) { const k = ORDER.find(x => F[x].label === svc.value); if (k && k !== cur) { cur = k; $('#fpTitle').textContent = F[k].label; form.elements.namedItem('describe').placeholder = F[k].hint; } }
+  }
+  function paintSteps() {
+    [...stepsEl.children].forEach((li, i) => { li.classList.toggle('on', i + 1 === step); li.classList.toggle('ok', i + 1 < step); if (i + 1 === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  }
+  function showStep(n) {
+    if (step === 1 && n !== 1) keep(); else if (step === 2) keep();
+    step = n; errs.hidden = true; errs.innerHTML = '';
+    paintSteps();
+    if (n === 3) { form.hidden = true; done.hidden = false; panel.scrollTop = 0; done.focus({ preventScroll: true }); return; }
+    form.hidden = false; done.hidden = true;
+    body.innerHTML = n === 1 ? stepOne() : stepTwo();
+    restore();
+    if (n === 1) { if (!form.querySelector('input[name=service]:checked')) { const r = form.querySelector('input[name=service][value="' + F[cur].label + '"]'); if (r) r.checked = true; } if (!form.querySelector('input[name=contact]:checked')) form.querySelector('input[name=contact][value=WhatsApp]').checked = true; const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); form.elements.namedItem('date').min = t.toISOString().slice(0, 10); syncStep1(); }
+    go.textContent = n === 1 ? 'Continue' : 'Open WhatsApp with my request';
+    back.hidden = n === 1;
+    nextEl.innerHTML = n === 1
+      ? '<p><b>Next:</b> a few optional details, then we write your request into a WhatsApp message. Nothing is sent until you press send in WhatsApp.</p>'
+      : '<p><b>What happens next:</b> WhatsApp opens with your request written out. Press send there. We reply to talk through the job and send you a quote' + (CJ.response ? ' (' + CJ.response.replace(/^We /, 'we ').replace(/\.$/, '') + ')' : '') + '. Nothing is booked until you confirm the quote and the time.</p>';
+    panel.scrollTop = 0;
+  }
+
   function open(k, from) {
-    if (!F[k]) { glide($('#book').offsetTop, .9); return; }
-    cur = k; opener = from || document.activeElement;
-    $('#fpKick').textContent = 'Request · ' + F[k].who; $('#fpTitle').textContent = F[k].label;
-    render(k); form.hidden = false; done.hidden = true; err.textContent = '';
-    fp.hidden = false; document.documentElement.classList.add('fp-on');
-    fp.querySelector('.fp-panel').scrollTop = 0;
+    if (!F[k]) { k = null; }
+    opener = from || document.activeElement;
+    cur = k || cur || 'cleaner'; saved = {}; if (k) saved.service = [F[k].label];
+    $('#fpKick').textContent = 'Request a quote'; $('#fpTitle').textContent = k ? F[k].label : 'Choose a service';
+    step = 1; showStep(1);
+    if (!k) { form.querySelectorAll('input[name=service]').forEach(r => { r.checked = false; }); $('#fpTitle').textContent = 'Request a quote'; $('#fpKick').textContent = 'Connect Job'; }
+    fp.hidden = false; html.classList.add('fp-on');
     requestAnimationFrame(() => requestAnimationFrame(() => fp.classList.add('open')));
-    setTimeout(() => fp.querySelector('.fp-x').focus({ preventScroll: true }), RM ? 0 : 380);
+    setTimeout(() => { const f = k ? form.elements.namedItem('suburb') : form.querySelector('input[name=service]'); (f || fp.querySelector('.fp-x')).focus({ preventScroll: true }); }, RM ? 0 : 420);
   }
   function close() {
     if (fp.hidden) return;
-    fp.classList.remove('open'); document.documentElement.classList.remove('fp-on');
+    fp.classList.remove('open'); html.classList.remove('fp-on');
     setTimeout(() => { fp.hidden = true; }, RM ? 0 : 600);
-    if (opener && opener.focus) opener.focus({ preventScroll: true });
+    if (opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true });
   }
   fp.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !fp.hidden) close(); });
+  // keep the keyboard inside the panel while it is open
+  addEventListener('keydown', e => {
+    if (fp.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...panel.querySelectorAll('a[href],button,input,textarea,select,summary,[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null && !el.closest('[hidden]'));
+    if (!f.length) return;
+    const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === a || !panel.contains(document.activeElement))) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && (document.activeElement === z || !panel.contains(document.activeElement))) { e.preventDefault(); a.focus(); }
+  });
   $('#bkList').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(b.dataset.open, b); });
-  const clear = e => { const q = e.target.closest('.bk-bad'); if (q) q.classList.remove('bk-bad'); err.textContent = ''; };
-  form.addEventListener('change', clear); form.addEventListener('input', clear);
+  function unmark(el) { if (!el) return; el.classList.remove('bk-bad'); el.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid')); const m = el.querySelector('.fp-msg'); if (m) m.textContent = ''; }
+  form.addEventListener('change', e => { unmark(e.target.closest('[data-name]')); syncStep1(); });
+  form.addEventListener('input', e => { unmark(e.target.closest('[data-name]')); });
+  back.addEventListener('click', () => showStep(step - 1));
+  $('#fpEdit').addEventListener('click', () => showStep(1));
 
+  const LABEL = { service: 'Service', suburb: 'Suburb or postcode', describe: 'What needs doing', when: 'When you need it', date: 'Which date', name: 'Your name', phone: 'Mobile', contact: 'Reply to me by', email: 'Email' };
   function check() {
-    let first = null, msg = '';
-    const bad = el => { el.classList.add('bk-bad'); if (!first) first = el; };
-    form.querySelectorAll('[data-req]').forEach(el => {
-      const name = el.dataset.name, ins = form.querySelectorAll('[name="' + name + '"]');
-      const ok = el.classList.contains('bk-q') ? [...ins].some(i => i.checked) : ins[0] && ins[0].value.trim();
-      if (!ok) bad(el);
-    });
-    if (!first) {
-      const ph = form.phone.value.replace(/\D/g, '');
-      if (ph.length < 8 || ph.length > 12) { bad(form.phone.closest('.bk-field')); msg = 'Check the mobile number.'; }
-      else if (form.email.value && !/^\S+@\S+\.\S+$/.test(form.email.value)) { bad(form.email.closest('.bk-field')); msg = 'Check the email address.'; }
-    }
-    if (first) { err.textContent = msg || 'A few answers are missing. They are marked in red.'; first.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); }
-    return !first;
+    const bad = [];
+    const mark = (name, msg) => { const el = form.querySelector('[data-name="' + name + '"]'); if (!el) return; el.classList.add('bk-bad'); el.querySelectorAll('input,textarea').forEach(x => x.setAttribute('aria-invalid', 'true')); el.querySelector('.fp-msg').textContent = msg; bad.push([name, msg]); };
+    const val = n => { const f = form.elements.namedItem(n); return (f && f.value || '').trim(); };
+    const picked = n => !!form.querySelector('input[name="' + n + '"]:checked');
+    if (!picked('service')) mark('service', 'Choose a service.');
+    if (!val('suburb')) mark('suburb', 'Enter your suburb or postcode.');
+    if (!val('describe')) mark('describe', 'Tell us briefly what needs doing.');
+    if (!picked('when')) mark('when', 'Choose when you need it.');
+    else if (form.elements.namedItem('date').required) { const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); if (!val('date')) mark('date', 'Choose a date.'); else if (val('date') < t.toISOString().slice(0, 10)) mark('date', 'Choose today or a date after today.'); }
+    if (!val('name')) mark('name', 'Enter your name.');
+    const ph = val('phone').replace(/\D/g, '');
+    if (!ph) mark('phone', 'Enter your mobile number.'); else if (ph.length < 8 || ph.length > 12) mark('phone', 'Enter a mobile number with 8 to 12 digits, like 0412 345 678.');
+    if (form.elements.namedItem('email').required && !val('email')) mark('email', 'Enter your email address, so we can reply by email.');
+    else if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) mark('email', 'Check the email address. It should look like name@example.com.');
+    if (!bad.length) return true;
+    errs.innerHTML = '<p><b>' + (bad.length === 1 ? 'One answer needs a fix:' : bad.length + ' answers need a fix:') + '</b></p><ul>' + bad.map(([n, m]) => '<li><a href="#" data-fix="' + n + '">' + esc(LABEL[n]) + ': ' + esc(m) + '</a></li>').join('') + '</ul>';
+    errs.hidden = false; panel.scrollTop = 0; errs.focus({ preventScroll: true });
+    return false;
+  }
+  errs.addEventListener('click', e => {
+    const a = e.target.closest('[data-fix]'); if (!a) return; e.preventDefault();
+    const el = form.querySelector('[data-name="' + a.dataset.fix + '"]'), f = el && el.querySelector('input,textarea');
+    if (f) { f.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); }
+  });
+
+  function message() {
+    const d = saved, one = n => (d[n] || []).map(x => x.trim()).filter(Boolean).join(', ');
+    const svc = one('service') || F[cur].label;
+    const lines = ['Quote request: ' + svc, '(from the Connect Job website)', ''];
+    const when = one('when') === 'On a set date' && one('date') ? new Date(one('date') + 'T12:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' }) : one('when');
+    lines.push('Service: ' + svc, 'Suburb or postcode: ' + one('suburb'), 'When: ' + when, '', 'The job:', one('describe'));
+    const extra = [];
+    F[cur].details.concat([ADDRESS]).forEach(([, fields]) => fields.forEach(([, name, label]) => { const v = one(name); if (v) extra.push('• ' + label.replace(/\?$/, '') + ': ' + v); }));
+    if (extra.length) lines.push('', 'Details:', ...extra);
+    lines.push('', 'Name: ' + one('name'), 'Mobile: ' + one('phone'));
+    if (one('email')) lines.push('Email: ' + one('email'));
+    lines.push('Reply by: ' + (one('contact') || 'WhatsApp'));
+    return lines.join('\n');
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!check()) return;
-    const d = new FormData(form), c = F[cur], rows = [['Service', c.label]];
-    c.sections.concat(TAIL).forEach(([, fields]) => fields.forEach(([kind, name, label]) => {
-      if (['street', 'suburb', 'postcode', 'name', 'phone', 'email', 'contact', 'date', 'time', 'access', 'access_notes', 'flexible'].includes(name)) return;
-      const v = d.getAll(name).map(String).filter(x => x.trim()); if (v.length) rows.push([label.replace(/\?$/, ''), v.join(', ') ]);
-    }));
-    const when = new Date(d.get('date') + 'T12:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
-    rows.push(['Address', [d.get('street'), d.get('suburb'), d.get('postcode')].map(String).map(s => s.trim()).join(', ')], ['Access', d.get('access') + (String(d.get('access_notes') || '').trim() ? ' (' + String(d.get('access_notes')).trim() + ')' : '')], ['When', when + ', ' + String(d.get('time')).toLowerCase() + (d.get('flexible') === 'Yes' ? ', date is flexible' : '')], ['Name', String(d.get('name')).trim()], ['Mobile', String(d.get('phone')).trim()]);
-    if (String(d.get('email')).trim()) rows.push(['Email', String(d.get('email')).trim()]);
-    rows.push(['Contact by', d.get('contact')]);
-    const msg = ['New ' + c.label.toLowerCase() + ' request (connectjob website)', ''].concat(rows.map(([a, b]) => a + ': ' + b)).join('\n');
-    const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
-    $('#fpWa').href = url;
-    window.open(url, '_blank', 'noopener');
-    const first = String(d.get('name')).trim().split(/\s+/)[0];
-    $('#fpThanks').textContent = 'Thanks, ' + first + '. Your ' + c.label.toLowerCase() + ' request is written out in WhatsApp: press send there and we will confirm within one business day.';
-    const sum = $('#fpSum'); sum.innerHTML = '';
-    rows.forEach(([a, b]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; sum.append(dt, dd); });
-    form.hidden = true; done.hidden = false; fp.querySelector('.fp-panel').scrollTop = 0; done.focus({ preventScroll: true });
-    window.__bookLast = msg;
+    if (step === 1) { if (!check()) return; showStep(2); setTimeout(() => { const f = body.querySelector('input'); f && f.focus({ preventScroll: true }); }, 30); return; }
+    keep();
+    const msg = message(), url = waLink(msg);
+    lastMsg = msg; window.__bookLast = msg;
+    $('#fpWa').href = url; $('#fpMsg').textContent = msg; $('#fpCopied').textContent = '';
+    const first = ((saved.name || [''])[0] || '').trim().split(/\s+/)[0];
+    $('#fpLead').textContent = (first ? 'Thanks, ' + first + '. ' : '') + 'Your request is written out in WhatsApp. It is not sent yet: press send in WhatsApp to send it to us.';
+    let w = null; if (!window.__noAutoOpen) { try { w = window.open(url, '_blank', 'noopener'); } catch (err) {} }
+    $('#trkOpen').textContent = 'WhatsApp opened with the message';
+    showStep(3);
   });
-  return { open, close, keys: ORDER };
+  $('#fpCopy').addEventListener('click', () => {
+    const ok = () => { $('#fpCopied').textContent = 'Copied. Paste it into a WhatsApp chat with ' + CJ.phoneLabel + '.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastMsg).then(ok, () => { $('#fpCopied').textContent = 'Copy didn’t work here. Open “See the message” and copy it by hand.'; });
+  });
+  return { open, close, keys: ORDER, _dbg: () => ({ step, cur, saved }) };
 })();
 
 /* =========================================================
-   Glue
+   Glue: the header, the buttons, and the loop
    ========================================================= */
+const gh = $('#gh'), menu = $('#ghMenu'), nav = $('#ghNav');
+const setMenu = on => { menu.setAttribute('aria-expanded', on); gh.classList.toggle('menu', on); };
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && gh.classList.contains('menu')) { setMenu(false); menu.focus(); } });
+const SECTIONS = { top: () => 0, team: () => teamEl.offsetTop, services: () => $('#services').offsetTop - GH(), how: () => $('#how').offsetTop - GH(), contact: () => $('#contact').offsetTop - GH() };
+function goTo(where) {
+  setMenu(false);
+  const y = (SECTIONS[where] || SECTIONS.top)();
+  glide(y, .8).then(() => {
+    const el = where === 'top' ? null : $('#' + where);
+    if (el) { const h = el.querySelector('h2,[tabindex]'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  });
+}
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-book],#vBook,a[href^="mailto:"]');
-  if (b) {                                           // every "Start a Chat", "Book the X", "Contact" and "Talk to us" opens the form
-    e.preventDefault();
-    const k = b.dataset.book || (b.id === 'vBook' ? PROS[Math.max(0, Math.min(PROS.length - 1, Math.round(Line._dbg().p)))].key : '');
-    Book.open(k); return;
-  }
+  const b = e.target.closest('[data-book],#vBook');
+  if (b) { e.preventDefault(); setMenu(false); Book.open(b.dataset.book || '', b); return; }
   const m = e.target.closest('[data-meet]');
-  if (m) { e.preventDefault(); Line.meet(+m.dataset.meet); return; }   // "Meet the gardener" goes to the gardener in the line
-  const t = e.target.closest('[data-go],#vBrand,#vHome,#vTeam');
-  if (!t) return;
-  e.preventDefault();
-  const go = t.dataset.go;
-  if (go === 'team' || go === 'people' || t.id === 'vTeam') glide(teamEl.offsetTop, .8);
-  else glide(0, .8);
+  if (m) { e.preventDefault(); Line.meet(+m.dataset.meet); return; }
+  const t = e.target.closest('[data-go]');
+  if (t) { e.preventDefault(); goTo(t.dataset.go); }
 });
-function layoutAll() { Tour.layout(); Line.layout(); }
+// the header marks where you are
+const navLinks = [...nav.querySelectorAll('a')];
+function markNav() {
+  const y = scrollY + GH() + innerHeight * .3; let on = '';
+  ['team', 'services', 'how', 'contact'].forEach(k => { const el = $('#' + k); if (el && y >= el.offsetTop) on = k; });
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 6) on = 'contact';
+  navLinks.forEach(a => { const me = a.dataset.go === on; a.classList.toggle('on', me); if (me) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  html.classList.toggle('past-intro', scrollY > Intro.end() - 4);
+  const tr = $('#top'), r = tr.getBoundingClientRect();
+  html.classList.toggle('in-tour', scrollY > Intro.end() - 4 && r.bottom > innerHeight * 1.2);
+}
+addEventListener('scroll', markNav, { passive: true });
+function layoutAll() { Tour.layout(); Line.layout(); markNav(); }
 let rz = 0;
 addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(layoutAll); });
 addEventListener('load', layoutAll);
-function loop(now) { Tour.frame(now); Line.frame(now); requestAnimationFrame(loop); }
-window.__cj = { Line, Tour, Book };
+function loop(now) { Intro.frame(); Tour.frame(now); Line.frame(now); requestAnimationFrame(loop); }
+window.__cj = { Line, Tour, Book, Intro, CJ };
 scrollTo(0, 0);
 layoutAll();
 requestAnimationFrame(loop);
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(layoutAll);
 })();
+
 </script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
 </script>
-<script type="module">
+<script type="text/x-cj-3d" id="cj3d">
 /* The opening. Two human hands (one model, the second mirrored) swing in from the upper corners and almost touch
    in front of "Connect Job". Scrolling pulls them apart while a circle opens in the white from the ring outward,
    onto the first frame of the house, which is the same picture the tour starts on: no cut between the two. */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 
 const tour = document.getElementById('top'), stage = tour.querySelector('.tr-stage');
 const layer = document.getElementById('intro'), canvas = document.getElementById('sfScene');
@@ -1364,14 +1792,24 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, easeOut = t => 1 - Math.pow(1 - t, 4);
 const smooth = (x, a, b) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+const fail = why => { window.__introFail && window.__introFail(why); };
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
+catch (e) { fail('webgl-error'); throw e; }
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('context-lost'); });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+const Q = new URLSearchParams(location.search), RAW = Q.get('skin') === '0';   // ?skin=0 shows the old finish, for comparison
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = RAW ? 1.1 : 0.9;
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(0.5, 3, 4); scene.add(key);
+const key = new THREE.DirectionalLight(RAW ? 0xffffff : 0xfff1e6, RAW ? 1.6 : 3.0); key.position.set(RAW ? 0.5 : -1.6, RAW ? 3 : 4.2, RAW ? 4 : 5.5); scene.add(key);
+if (!RAW) {
+  // soft studio light: a warm key from the upper left, a cool sky fill, and a faint rim from behind that outlines both hands
+  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0xf3d2bd, 0.22));
+  const rim = new THREE.DirectionalLight(0xfff6f0, 1.1); rim.position.set(0, 2.5, -5); scene.add(rim);
+}
 const warm = new THREE.PointLight(0xffc49a, 0, 6, 2); warm.position.set(0, 0.2, 1.2); scene.add(warm);
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50); camera.position.z = 10;
 const view = { w: 1, h: 1 };
@@ -1382,6 +1820,50 @@ function resize() {
 }
 resize(); addEventListener('resize', resize);
 
+/* ---- skin: the model's own colour and relief, on a skin material instead of the generic one it came with ----
+   no metal, a soft velvety sheen, light that bleeds a little red past the shadow edge (as it does under real skin),
+   and a fine relief of pores and creases tiled over the surface. */
+function detailTexture() {
+  const N = 256, h = new Float32Array(N * N), rnd = (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
+  const grid = (f, amp) => { const g = Array.from({ length: f * f }, rnd); const at = (x, y) => g[((y % f + f) % f) * f + ((x % f + f) % f)];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N * f, v = y / N * f, i = Math.floor(u), j = Math.floor(v), fx = u - i, fy = v - j, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+      h[y * N + x] += amp * ((at(i, j) * (1 - sx) + at(i + 1, j) * sx) * (1 - sy) + (at(i, j + 1) * (1 - sx) + at(i + 1, j + 1) * sx) * sy); } };
+  grid(64, .35); grid(128, .25); grid(16, .2);
+  for (let k = 0; k < 2600; k++) { const cx = rnd() * N, cy = rnd() * N, r = .8 + rnd() * 1.4;            // pores: small soft pits
+    for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) { const d = Math.hypot(x, y) / r; if (d < 1) { const X = ((Math.round(cx) + x) % N + N) % N, Y = ((Math.round(cy) + y) % N + N) % N; h[Y * N + X] -= .5 * (1 - d * d); } } }
+  for (let k = 0; k < 90; k++) { let x = rnd() * N, y = rnd() * N; const a = (rnd() < .5 ? 0.35 : -0.35) + rnd() * .3, len = 20 + rnd() * 40;   // fine creases
+    for (let t = 0; t < len; t++) { const X = ((Math.round(x) % N) + N) % N, Y = ((Math.round(y) % N) + N) % N; h[Y * N + X] -= .35; x += Math.cos(a); y += Math.sin(a); } }
+  const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), img = g.createImageData(N, N);
+  const H = (x, y) => h[((y + N) % N) * N + ((x + N) % N)];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = (H(x + 1, y) - H(x - 1, y)) * 2.2, dy = (H(x, y + 1) - H(x, y - 1)) * 2.2, l = Math.hypot(dx, dy, 1), i = (y * N + x) * 4;
+    img.data[i] = (-dx / l * .5 + .5) * 255; img.data[i + 1] = (-dy / l * .5 + .5) * 255; img.data[i + 2] = (1 / l * .5 + .5) * 255; img.data[i + 3] = 255; }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t;
+}
+const DETAIL = RAW ? null : detailTexture();
+function skinFrom(m) {
+  const s = new THREE.MeshPhysicalMaterial({
+    map: m.map, normalMap: m.normalMap, normalScale: new THREE.Vector2(1.15, 1.15), roughnessMap: m.roughnessMap,
+    roughness: 0.95, metalness: 0, color: new THREE.Color(0.84, 0.91, 1),
+    specularIntensity: 0.45, specularColor: new THREE.Color(0xfff1e8),
+    sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffc9b0),
+    clearcoat: 0.05, clearcoatRoughness: 0.5, envMapIntensity: 0.7
+  });
+  s.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, { uDetail: { value: DETAIL }, uDetailRepeat: { value: 26 }, uDetailStrength: { value: 0.32 }, uWrap: { value: 0.55 }, uScatter: { value: new THREE.Color(0.45, 0.15, 0.08) } });
+    sh.fragmentShader = 'uniform sampler2D uDetail; uniform float uDetailRepeat, uDetailStrength, uWrap; uniform vec3 uScatter;\n' + sh.fragmentShader;
+    const chunk = THREE.ShaderChunk.lights_physical_pars_fragment, hook = 'vec3 irradiance = dotNL * directLight.color;';
+    if (chunk.includes(hook)) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk.replace(hook, hook +
+      '\n\tfloat wrapNL = saturate( ( dot( geometryNormal, directLight.direction ) + uWrap ) / ( 1.0 + uWrap ) );' +
+      '\n\treflectedLight.directDiffuse += max( wrapNL - dotNL, 0.0 ) * uScatter * directLight.color * BRDF_Lambert( material.diffuseColor );'));
+    sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' +
+      '\t{ vec3 dN = texture2D( uDetail, vNormalMapUv * uDetailRepeat ).xyz * 2.0 - 1.0; mat3 tbnD = getTangentFrame( - vViewPosition, normal, vNormalMapUv );' +
+      '\t  normal = normalize( normal + tbnD * vec3( dN.xy * uDetailStrength, 0.0 ) ); }');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' +
+      '\troughnessFactor = clamp( roughnessFactor * 0.9 + 0.06 + ( texture2D( uDetail, vNormalMapUv * uDetailRepeat ).z - 0.9 ) * 0.4, 0.35, 0.75 );');
+  };
+  return s;
+}
 function buildRig(gltf, cfg) {
   const orient = new THREE.Group(); orient.rotation.set(...cfg.rot); orient.add(gltf.scene);
   const flip = new THREE.Group(); flip.add(orient); if (cfg.mirror) flip.scale.x = -1;   // the other hand: a mirror image
@@ -1390,7 +1872,8 @@ function buildRig(gltf, cfg) {
   const v = new THREE.Vector3(); let best = -Infinity; const tip = new THREE.Vector3();
   flip.traverse(o => {
     if (!o.isMesh) return;
-    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.envMapIntensity = 1.15; });
+    if (RAW) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.envMapIntensity = 1.15; });
+    else o.material = skinFrom(o.material);
     const pos = o.geometry.attributes.position;
     for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); const s = -cfg.side * v.x; if (s > best) { best = s; tip.copy(v); } }
   });
@@ -1413,22 +1896,11 @@ function pose(rig, p, time, lift) {
 }
 
 const rigs = [], clock = new THREE.Clock(false);
-let started = false, opened = false, sp = 0;
+let started = false;
 function frame() {
   requestAnimationFrame(frame);
-  const r = tour.getBoundingClientRect(), vh = innerHeight || 1;
-  const s = clamp(-r.top / (INTRO * vh));               // 0 at the top of the page, 1 when the house is fully open
-  sp += (s - sp) * (RM ? 1 : 0.16);
-  // the white layer: the circle opens from the ring; the words fade first
-  const diag = Math.hypot(stage.clientWidth, stage.clientHeight);
-  const open = RM ? (s > .5 ? 1 : 0) : smooth(sp, 0.12, 0.92);
-  layer.style.setProperty('--hole', (open * open * diag * 0.62).toFixed(1) + 'px');
-  layer.style.setProperty('--fade', (1 - smooth(sp, 0.02, 0.4)).toFixed(3));
-  layer.classList.toggle('through', sp > 0.8);
-  const done = sp > 0.985;
-  layer.classList.toggle('gone', done); canvas.classList.toggle('gone', done);
-  if (!opened && sp > 0.5) { opened = true; window.__cvStart && window.__cvStart(); }
-  if (done || !started) { if (!started) layer.style.setProperty('--touch', '0'); return; }
+  const sp = window.__introP || 0;
+  if (!started || sp > 0.985 || document.documentElement.classList.contains('no3d')) return;
   // the hands: arrive once, stay touching, and part as the page opens
   const time = clock.getElapsedTime();
   const arrive = RM ? 1 : time < WAIT ? 0 : easeOut(clamp((time - WAIT) / ENTER));
@@ -1440,11 +1912,15 @@ function frame() {
   renderer.render(scene, camera);
 }
 requestAnimationFrame(frame);
-document.getElementById('sfSkip').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); window.scrollTo({ top: Math.round(INTRO * innerHeight) + 2, behavior: RM ? 'auto' : 'smooth' }); });
 const loader = new GLTFLoader();
-Promise.all(HANDS.map(() => loader.loadAsync(HAND)))
-  .then(gs => { gs.forEach((g, i) => { const rig = buildRig(g, HANDS[i]); rigs.push(rig); scene.add(rig); }); canvas.classList.add('ready'); clock.start(); started = true; })
-  .catch(err => { console.error(err); });
+// one download, two hands: the second is a copy of the first, mirrored
+loader.loadAsync(HAND)
+  .then(g => {
+    if (document.documentElement.classList.contains('no3d')) return;     // too late: the still picture is already up
+    HANDS.forEach((cfg, i) => { const one = i === 0 ? g : { scene: cloneSkinned(g.scene) }; const rig = buildRig(one, cfg); rigs.push(rig); scene.add(rig); });
+    window.__introReady = true; canvas.classList.add('ready'); clock.start(); started = true;
+  })
+  .catch(err => { console.warn('3D hands unavailable', err); fail('model-error'); });
 window.__hands = { rigs, view };
 </script>
 </body>
