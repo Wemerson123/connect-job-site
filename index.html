@@ -1249,42 +1249,75 @@ const Tour = (() => {
   const base = small ? 'tour/mobile' : 'tour/desktop';
   const conn = navigator.connection || {}, slow = !!(conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || ''));
   const TOTAL = 360, FPS = 24, STRIDE = slow ? 4 : small ? 2 : 1;      // phones get every second frame, slow links every fourth
-  const imgs = new Array(TOTAL), state = new Uint8Array(TOTAL); let asked = 0, drawn = -1, loaded = 0, started = false;
+  /* Memory is what makes phones stall here: a decoded 720x1278 frame is 3.7 MB, so holding the whole film decoded is
+     ~660 MB and the browser starts throwing frames away and decoding them again on the main thread mid-scroll.
+     So the film is kept compressed (a few MB), and only a small window around the camera is decoded, off the main thread. */
+  const blobs = new Array(TOTAL), state = new Uint8Array(TOTAL), dec = new Map(), busy = new Set();
+  let asked = 0, drawn = -1, loaded = 0, started = false, dir = 1, wcur = 0;
   const WANT = []; for (let i = 0; i < TOTAL; i += STRIDE) WANT.push(i); if (WANT[WANT.length - 1] !== TOTAL - 1) WANT.push(TOTAL - 1);
+  const pos = new Int16Array(TOTAL).fill(-1); WANT.forEach((i, n) => { pos[i] = n; });
+  const AHEAD = small ? 9 : 14, BEHIND = small ? 4 : 6, DECODERS = small ? 2 : 3;   // decoded frames kept, counted in film steps
+  const IB = typeof createImageBitmap === 'function';
+  const wpos = i => { let n = Math.min(WANT.length - 1, Math.floor(i / STRIDE)); while (n > 0 && WANT[n] > i) n--; while (n < WANT.length - 1 && WANT[n + 1] <= i) n++; return n; };
 
   const targetAt = y => { if (y <= 0) return 0; for (let k = 1; k < STOPS.length; k++) { const [y1, t1] = STOPS[k]; if (y <= y1) { const [y0, t0] = STOPS[k - 1]; return t0 + (y - y0) / (y1 - y0) * (t1 - t0); } } return DUR; };
-  const nearest = i => { for (let d = 0; d < TOTAL; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; } return -1; };
+  const nearest = i => { let best = -1, bd = 1e9; dec.forEach((_, k) => { const d = Math.abs(k - i); if (d < bd) { bd = d; best = k; } }); return best; };
   function cover(img) {
-    const cw = cv.width, ch = cv.height, k = Math.max(cw / img.naturalWidth, ch / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    const cw = cv.width, ch = cv.height, k = Math.max(cw / iw, ch / ih), w = iw * k, h = ih * k;
     ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
   }
+  let shownFrame = -1;
   function show(i) {
     asked = i = clamp(i, 0, TOTAL - 1);
-    const a = Math.floor(i), fr = i - a, k = imgs[a] ? a : nearest(a); if (k < 0) return;
-    const b = fr > .02 && k === a && imgs[a + 1] ? a + 1 : -1, key = b < 0 ? k : a + Math.round(fr * 16) / 16;
+    const n = wpos(i), a = WANT[n], b = WANT[n + 1];
+    const fr = b > a ? (i - a) / (b - a) : 0;
+    const k = dec.has(a) ? a : nearest(i); if (k < 0) return;
+    const mix = k === a && b === a + 1 && fr > .02 && dec.has(b), key = mix ? a + Math.round(fr * 16) / 16 : k;
     if (key === drawn) return;
-    cover(imgs[k]); if (b >= 0) { ctx.globalAlpha = fr; cover(imgs[b]); ctx.globalAlpha = 1; }
-    drawn = key;
+    cover(dec.get(k)); if (mix) { ctx.globalAlpha = fr; cover(dec.get(b)); ctx.globalAlpha = 1; }
+    drawn = key; shownFrame = k;
     if (!sec.classList.contains('live')) sec.classList.add('live');
   }
   function size() {
-    const d = Math.min(devicePixelRatio || 1, 1.75), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    const d = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
     if (!w || !h || (w === cv.width && h === cv.height)) return;
     cv.width = w; cv.height = h; drawn = -1; show(asked);
   }
   new ResizeObserver(size).observe(cv);
   const url = i => base + '/' + String(i + 1).padStart(4, '0') + '.webp';
-  const load = i => new Promise(ok => {
-    state[i] = 1;
-    const im = new Image(); im.src = url(i);
-    im.decode().then(() => { imgs[i] = im; loaded++; }, () => { state[i] = 0; }).finally(() => { if (Math.abs(i - asked) < Math.abs(drawn - asked)) { drawn = -1; show(asked); } ok(); });
-  });
+  /* the network side: compressed bytes only */
+  const load = i => { state[i] = 1; return fetch(url(i)).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { blobs[i] = b; state[i] = 2; loaded++; pump(); }, () => { state[i] = 0; }); };
+  /* the decode side: keep the frames just ahead of the camera (in the direction it is moving) ready, drop the rest */
+  const inWin = n => n >= (dir > 0 ? wcur - BEHIND : wcur - AHEAD) && n <= (dir > 0 ? wcur + AHEAD : wcur + BEHIND);
+  function drop(img) { if (img.close) img.close(); else if (img._u) URL.revokeObjectURL(img._u); }
+  function decode(i) {
+    busy.add(i);
+    const done = img => {
+      busy.delete(i);
+      if (!inWin(pos[i])) drop(img);
+      else { dec.set(i, img); if (drawn < 0 || Math.abs(i - asked) < Math.abs(shownFrame - asked)) { drawn = -1; show(asked); } }
+      pump();
+    };
+    const fail = () => { busy.delete(i); };
+    if (IB) createImageBitmap(blobs[i]).then(done, fail);
+    else { const im = new Image(), u = URL.createObjectURL(blobs[i]); im.src = u; im.decode().then(() => { im._u = u; done(im); }, () => { URL.revokeObjectURL(u); fail(); }); }
+  }
+  function pump() {
+    dec.forEach((img, i) => { if (!inWin(pos[i]) && i !== shownFrame) { drop(img); dec.delete(i); } });
+    for (let s = 0; s <= Math.max(AHEAD, BEHIND) && busy.size < DECODERS; s++) {
+      for (const n of [wcur + dir * s, wcur - dir * s]) {
+        if (busy.size >= DECODERS || n < 0 || n >= WANT.length || !inWin(n)) continue;
+        const i = WANT[n]; if (state[i] === 2 && !dec.has(i) && !busy.has(i)) decode(i);
+      }
+    }
+  }
   /* the next frame to fetch: what is just ahead of the camera first, then a coarse pass over the whole film, then the rest */
   function next() {
     const a = Math.round(asked); let best = -1, score = 1e9;
     for (let n = 0; n < WANT.length; n++) {
       const i = WANT[n]; if (state[i]) continue;
-      const d = i - a, dist = d >= 0 ? d : -d * 1.6;
+      const d = (i - a) * dir, dist = d >= 0 ? d : -d * 1.6;
       const sc = dist <= 40 ? dist : (n % 8 === 0 ? 1000 + dist : (slow ? 1e8 : 5000 + dist));
       if (sc < score) { score = sc; best = i; }
     }
@@ -1293,12 +1326,12 @@ const Tour = (() => {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   async function start() {
     if (started) return; started = true; size();
-    await load(0); show(asked);
+    await load(0);
     const workers = small || slow ? 3 : 6;
     for (let n = 0; n < workers; n++) (async () => {
       for (;;) {
         const i = next();
-        if (i < 0) { if (WANT.every(k => state[k] && imgs[k])) return; await wait(300); continue; }
+        if (i < 0) { if (WANT.every(k => state[k] === 2)) return; await wait(300); continue; }
         await load(i);
       }
     })();
@@ -1322,9 +1355,10 @@ const Tour = (() => {
       t += clamp(d * (1 - Math.exp(-dt * .011)), -cap * 2, cap);
       if (Math.abs(goal - t) < .002) t = goal;
     }
-    show(t * FPS); setBlock(now);
+    const want = t * FPS, wn = wpos(want); if (wn !== wcur) { dir = wn > wcur ? 1 : -1; wcur = wn; pump(); }
+    show(want); setBlock(now);
   }
-  return { frame, start, layout: size, _dbg: () => ({ t: +t.toFixed(2), loaded, cur, stride: STRIDE, want: WANT.length }) };
+  return { frame, start, layout: size, _dbg: () => ({ t: +t.toFixed(2), loaded, cur, stride: STRIDE, want: WANT.length, decoded: dec.size, busy: busy.size }) };
 })();
 
 const Line = (() => {
@@ -1837,7 +1871,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
 catch (e) { fail('webgl-error'); throw e; }
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('context-lost'); });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(max-width: 900px)").matches ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const Q = new URLSearchParams(location.search), RAW = Q.get('skin') === '0';   // ?skin=0 shows the old finish, for comparison
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
