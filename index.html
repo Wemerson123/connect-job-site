@@ -1127,13 +1127,13 @@ const CJ = {
   area: '',                          // e.g. 'Sunshine Coast' (not confirmed yet)
   response: 'We reply within 24 hours',   // confirmed by the business, December 2026
   quoteApi: 'https://connect-job-quote-api.vercel.app/api/quote',                      // where the form posts a quote request; empty means the form falls back to WhatsApp
-  ga: ''                             // GA4 measurement id (G-XXXXXXX). Empty: nothing is loaded and nothing is sent
+  ga: 'G-1T3C0R391E'                 // GA4 measurement id. Empty: nothing is loaded and nothing is sent
 };
 /* ---- measurement. Events are named here once; they only leave the browser when CJ.ga holds an id. No personal details go in them. ---- */
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 const track = (name, params) => gtag('event', name, params || {});
-if (CJ.ga) {
+if (CJ.ga && /(^|\.)connectjobs\.com\.au$/.test(location.hostname)) {   // the live site only: previews stay out of the numbers
   const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + CJ.ga; document.head.append(s);
   gtag('js', new Date()); gtag('config', CJ.ga);
 }
