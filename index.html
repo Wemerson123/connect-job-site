@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<title>Connect Jobs, one call connects you to the right person</title>
-<meta name="description" content="Connect Jobs: tell us the job and one call connects you to the right person. Cleaning, carpentry and painting for your home.">
+<title>Connect Jobs | Home cleaning, carpentry and painting</title>
+<meta name="description" content="Home cleaning, carpentry and painting. Tell Connect Jobs what needs doing, get a reply within 24 hours and we send the right person to your home.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12100d">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://connectjobs.com.au/">
 <!-- link previews (WhatsApp, iMessage, Facebook, LinkedIn, X): absolute URLs, a 1200x630 card -->
 <meta property="og:type" content="website">
@@ -21,6 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two hands reaching toward each other under the words Connect Jobs, The right hands">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HomeAndConstructionBusiness","@id":"https://connectjobs.com.au/#business","name":"Connect Jobs","url":"https://connectjobs.com.au/","description":"Home cleaning, carpentry and painting. Tell us the job and we send the right person.","telephone":"+61424485214","image":"https://connectjobs.com.au/og.jpg","logo":"https://connectjobs.com.au/icon-512.png","address":{"@type":"PostalAddress","addressCountry":"AU"},"contactPoint":{"@type":"ContactPoint","telephone":"+61424485214","contactType":"customer service","availableLanguage":"English"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Home services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Cleaning","description":"Regular, deep and end-of-lease cleans"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Carpentry","description":"Decks, doors, shelving and timber repairs"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Painting","description":"Inside and outside, one room or the whole house"}}]}},{"@type":"WebSite","@id":"https://connectjobs.com.au/#website","url":"https://connectjobs.com.au/","name":"Connect Jobs","inLanguage":"en-AU","publisher":{"@id":"https://connectjobs.com.au/#business"}}]}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Connect Jobs, the right hands for your home">
 <meta name="twitter:description" content="Cleaning, carpentry and painting. Tell us the job and one call connects you to the right person.">
@@ -548,6 +553,10 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 .bk-foot{max-width:1240px;margin:0 auto;padding:26px clamp(18px,4.4vw,64px) 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--bk-line);font-size:13px;color:var(--bk-mid)}
 .bk-foot span:first-child{color:var(--bk-ink);font-weight:500}
 .bk-foot a:hover{color:var(--bk-ink)}
+.bk-foot-n{display:flex;flex-wrap:wrap;gap:8px 24px}
+.fp-priv{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--bk-mid)}
+.fp-priv a{text-decoration:underline;text-underline-offset:3px}
+.fp-priv a:hover{color:var(--bk-ink)}
 @media (max-width:860px){
   .bk-in{grid-template-columns:1fr;gap:36px}
   .bk-side{position:static}
@@ -1058,7 +1067,7 @@ in the right hands.</h2>
       <a class="btn-q" href="#services" data-book="">Request a quote</a>
     </div>
   </div>
-  <footer class="bk-foot"><span>Connect Jobs · Home services<span data-area-foot></span></span><a href="#top" data-go="top">Back to the start ↑</a></footer>
+  <footer class="bk-foot"><span>Connect Jobs · Home services<span data-area-foot></span></span><nav class="bk-foot-n" aria-label="Footer"><a href="/privacy.html">Privacy</a><a href="#top" data-go="top">Back to the start ↑</a></nav></footer>
 </section>
 </main>
 
@@ -1079,6 +1088,7 @@ in the right hands.</h2>
       <p class="fp-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="company_site" tabindex="-1" autocomplete="off"></label></p>
       <div class="fp-next" id="fpNext"></div>
       <div class="fp-send"><button type="submit" class="btn-q" id="fpGo">Continue</button><button type="button" class="fp-back" id="fpBack" hidden>Back</button></div>
+      <p class="fp-priv">We use your details only to quote and arrange this job. <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
     </form>
     <div class="fp-done" id="fpDone" tabindex="-1" hidden>
       <p class="bk-kick fp-state" id="fpState">Request sent</p>
@@ -1116,8 +1126,21 @@ const CJ = {
   phoneLabel: '+61 424 485 214',
   area: '',                          // e.g. 'Sunshine Coast' (not confirmed yet)
   response: 'We reply within 24 hours',   // confirmed by the business, December 2026
-  quoteApi: 'https://connect-job-quote-api.vercel.app/api/quote'                       // where the form posts a quote request; empty means the form falls back to WhatsApp
+  quoteApi: 'https://connect-job-quote-api.vercel.app/api/quote',                      // where the form posts a quote request; empty means the form falls back to WhatsApp
+  ga: ''                             // GA4 measurement id (G-XXXXXXX). Empty: nothing is loaded and nothing is sent
 };
+/* ---- measurement. Events are named here once; they only leave the browser when CJ.ga holds an id. No personal details go in them. ---- */
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+const track = (name, params) => gtag('event', name, params || {});
+if (CJ.ga) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + CJ.ga; document.head.append(s);
+  gtag('js', new Date()); gtag('config', CJ.ga);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="https://wa.me"],a[href^="tel:"]');
+  if (a) track('contact_intent', { method: a.href.startsWith('tel:') ? 'phone' : 'whatsapp' });
+});
 const waLink = text => 'https://wa.me/' + CJ.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink("Hi Connect Jobs, I'd like to ask about a job at home."); });
 if (CJ.area) {
@@ -1787,7 +1810,7 @@ const Book = (() => {
     opener = from || document.activeElement;
     cur = k || cur || 'cleaner'; saved = {}; if (k) saved.service = [F[k].label];
     $('#fpKick').textContent = 'Request a quote'; $('#fpTitle').textContent = k ? F[k].label : 'Choose a service';
-    step = 1; showStep(1);
+    step = 1; showStep(1); track('quote_start', { service: k ? F[k].label : '' });
     if (!k) { form.querySelectorAll('input[name=service]').forEach(r => { r.checked = false; }); $('#fpTitle').textContent = 'Request a quote'; $('#fpKick').textContent = 'Connect Jobs'; }
     fp.hidden = false; html.classList.add('fp-on');
     requestAnimationFrame(() => requestAnimationFrame(() => fp.classList.add('open')));
@@ -1895,6 +1918,7 @@ const Book = (() => {
     } catch (err) {}
     sending = false; go.disabled = false; $('#fpRetry').disabled = false; $('#fpRetry').textContent = 'Try again';
     window.__quoteLast = { sent, confirmed };
+    if (sent) track('generate_lead', { service: payload().service });
     showDone(sent, confirmed);
   }
   form.addEventListener('submit', e => {
