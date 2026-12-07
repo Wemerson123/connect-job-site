@@ -867,6 +867,8 @@ details.fp-msg[open] summary::before{transform:rotate(45deg)}
   .v-stage.meet .v-m:not(.hi) img{filter:none}
   .v-m{will-change:transform}
 }
+.fp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fp-send .btn-q:disabled,.fp-acts .btn-q:disabled{opacity:.55;cursor:progress}
 
 </style>
 </head>
@@ -1020,7 +1022,7 @@ in the right hands.</h2>
     <header class="bk-side">
       <p class="bk-kick">Services</p>
       <h2 id="svcH">What do you need done?<br><span>Choose a service to request a quote.</span></h2>
-      <p class="bk-note">A few quick questions, then your request is written into a WhatsApp message for you to send. Not sure which service? <a href="https://wa.me/61424485214" data-wa target="_blank" rel="noopener">Chat on WhatsApp</a> and tell us in your own words.</p>
+      <p class="bk-note">A few quick questions, then your request comes straight to us and you get a confirmation by email. Not sure which service? <a href="https://wa.me/61424485214" data-wa target="_blank" rel="noopener">Chat on WhatsApp</a> and tell us in your own words.</p>
     </header>
     <ul class="bk-list" id="bkList" aria-label="Services"></ul>
   </div>
@@ -1034,7 +1036,7 @@ in the right hands.</h2>
     </header>
     <ol class="hw2-steps">
       <li><b>Request a quote</b><p>Use the short form or message us on WhatsApp. Tell us the service, your suburb and what needs doing.</p></li>
-      <li><b>Send it on WhatsApp</b><p>The form writes your request into a WhatsApp message. It is only sent when you press send in WhatsApp.</p></li>
+      <li><b>We confirm by email</b><p>Your request comes straight to us and a confirmation lands in your inbox. Prefer WhatsApp? You can send the same request there too.</p></li>
       <li><b>We reply with a quote</b><p>We read the details, ask about anything that is missing and come back with a quote and a time that suits you.<span class="hw2-time" data-response hidden></span></p></li>
       <li><b>You confirm</b><p>Nothing is booked until you accept the quote and the time. Then the right person comes to do the job.</p></li>
     </ol>
@@ -1067,29 +1069,30 @@ in the right hands.</h2>
       <div class="fp-ht">
         <p class="bk-kick" id="fpKick">Request a quote</p>
         <h2 id="fpTitle">Cleaning</h2>
-        <ol class="fp-steps" id="fpSteps" aria-label="Steps"><li class="on" aria-current="step">Your request</li><li>Details</li><li>Send on WhatsApp</li></ol>
+        <ol class="fp-steps" id="fpSteps" aria-label="Steps"><li class="on" aria-current="step">Your request</li><li>Details</li><li>Sent</li></ol>
       </div>
       <button type="button" class="fp-x" data-close aria-label="Close the form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <form class="fp-form" id="fpForm" novalidate>
       <div class="fp-errs" id="fpErrs" role="alert" tabindex="-1" hidden></div>
       <div id="fpBody"></div>
+      <p class="fp-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="company_site" tabindex="-1" autocomplete="off"></label></p>
       <div class="fp-next" id="fpNext"></div>
       <div class="fp-send"><button type="submit" class="btn-q" id="fpGo">Continue</button><button type="button" class="fp-back" id="fpBack" hidden>Back</button></div>
     </form>
     <div class="fp-done" id="fpDone" tabindex="-1" hidden>
-      <p class="bk-kick fp-state">Not sent yet</p>
-      <h3>Finish in WhatsApp</h3>
-      <p class="fp-lead" id="fpLead">Your request is written out in WhatsApp. Press send there to send it to us.</p>
-      <ol class="fp-track" aria-label="Where your request is">
+      <p class="bk-kick fp-state" id="fpState">Request sent</p>
+      <h3 id="fpDoneH">We’ve got your request</h3>
+      <p class="fp-lead" id="fpLead"></p>
+      <ol class="fp-track" id="fpTrack" aria-label="Where your request is">
         <li class="ok">You filled in the request</li>
-        <li class="ok">We prepared the message</li>
-        <li class="now" id="trkOpen">WhatsApp opened with the message</li>
-        <li>You press send in WhatsApp</li>
-        <li>We reply to talk through the quote and the next steps</li>
+        <li class="ok">We received it</li>
+        <li class="ok" id="trkMail">Confirmation emailed to you</li>
+        <li class="now">We reply within 24 hours with a quote or a quick question</li>
+        <li>You confirm the quote and the time</li>
       </ol>
-      <p class="fp-small">Didn’t WhatsApp open? Some browsers block new tabs. Use the button below.</p>
-      <div class="fp-acts"><a class="btn-q" id="fpWa" href="https://wa.me/61424485214" target="_blank" rel="noopener">Open WhatsApp with my message</a><button type="button" class="btn-ln" id="fpCopy">Copy the message</button></div>
+      <p class="fp-small" id="fpAlso">In a hurry? You can also send the same request on WhatsApp.</p>
+      <div class="fp-acts"><button type="button" class="btn-q" id="fpRetry" hidden>Try again</button><a class="btn-ln" id="fpWa" href="https://wa.me/61424485214" target="_blank" rel="noopener">Also send it on WhatsApp</a><button type="button" class="btn-ln" id="fpCopy">Copy the message</button></div>
       <p class="fp-small" id="fpCopied" role="status" aria-live="polite"></p>
       <details class="fp-msg"><summary>See the message</summary><pre id="fpMsg"></pre></details>
       <div class="fp-acts fp-acts2"><button type="button" class="fp-back" id="fpEdit">Edit my request</button><button type="button" class="fp-back" data-close>Close</button></div>
@@ -1112,7 +1115,8 @@ const CJ = {
   phone: '+61424485214',
   phoneLabel: '+61 424 485 214',
   area: '',                          // e.g. 'Sunshine Coast' (not confirmed yet)
-  response: ''                       // e.g. 'We reply within one business day' (not confirmed yet)
+  response: 'We reply within 24 hours',   // confirmed by the business, December 2026
+  quoteApi: 'https://connect-job-quote-api.vercel.app/api/quote'                       // where the form posts a quote request; empty means the form falls back to WhatsApp
 };
 const waLink = text => 'https://wa.me/' + CJ.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink("Hi Connect Job, I'd like to ask about a job at home."); });
@@ -1732,7 +1736,7 @@ const Book = (() => {
       input('text', 'name', 'Your name', '', true) +
       input('text', 'phone', 'Mobile', '04xx xxx xxx', true) +
       choice('one', 'contact', 'Reply to me by', ['WhatsApp', 'Phone call', 'Email'], true) +
-      input('text', 'email', 'Email', 'you@example.com', false, ' style="grid-column:1/-1"') +
+      input('text', 'email', 'Email', 'you@example.com', true, ' style="grid-column:1/-1"') +
       '</div>';
   }
   function stepTwo() {
@@ -1754,9 +1758,7 @@ const Book = (() => {
     const needDate = !!set && set.value === 'On a set date';
     dateBox.hidden = !needDate; dateBox.toggleAttribute('data-req', needDate); form.elements.namedItem('date').required = needDate;
     dateBox.querySelector('label span').innerHTML = 'Which date?' + (needDate ? req : '');
-    const byEmail = (form.querySelector('input[name=contact]:checked') || {}).value === 'Email', em = form.querySelector('[data-name=email]');
-    em.toggleAttribute('data-req', byEmail); form.elements.namedItem('email').required = byEmail;
-    em.querySelector('label span').innerHTML = 'Email' + (byEmail ? req + ' <em class="fp-opt">needed for email replies</em>' : optTag);
+    form.querySelector('[data-name=email] label span').innerHTML = 'Email' + req + ' <em class="fp-opt">we send your confirmation here</em>';
     const svc = form.querySelector('input[name=service]:checked');
     if (svc) { const k = ORDER.find(x => F[x].label === svc.value); if (k && k !== cur) { cur = k; $('#fpTitle').textContent = F[k].label; form.elements.namedItem('describe').placeholder = F[k].hint; } }
   }
@@ -1772,11 +1774,11 @@ const Book = (() => {
     body.innerHTML = n === 1 ? stepOne() : stepTwo();
     restore();
     if (n === 1) { if (!form.querySelector('input[name=service]:checked')) { const r = form.querySelector('input[name=service][value="' + F[cur].label + '"]'); if (r) r.checked = true; } if (!form.querySelector('input[name=contact]:checked')) form.querySelector('input[name=contact][value=WhatsApp]').checked = true; const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); form.elements.namedItem('date').min = t.toISOString().slice(0, 10); syncStep1(); }
-    go.textContent = n === 1 ? 'Continue' : 'Open WhatsApp with my request';
+    go.textContent = n === 1 ? 'Continue' : 'Send my request'; go.disabled = false;
     back.hidden = n === 1;
     nextEl.innerHTML = n === 1
-      ? '<p><b>Next:</b> a few optional details, then we write your request into a WhatsApp message. Nothing is sent until you press send in WhatsApp.</p>'
-      : '<p><b>What happens next:</b> WhatsApp opens with your request written out. Press send there. We reply to talk through the job and send you a quote' + (CJ.response ? ' (' + CJ.response.replace(/^We /, 'we ').replace(/\.$/, '') + ')' : '') + '. Nothing is booked until you confirm the quote and the time.</p>';
+      ? '<p><b>Next:</b> a few optional details, then you send the request. We email you a confirmation straight away.</p>'
+      : '<p><b>What happens next:</b> your request comes straight to us and you get a confirmation by email. ' + (CJ.response ? CJ.response : 'We reply') + ' to talk through the job and send you a quote. Nothing is booked until you confirm the quote and the time.</p>';
     panel.scrollTop = 0;
   }
 
@@ -1830,8 +1832,8 @@ const Book = (() => {
     if (!val('name')) mark('name', 'Enter your name.');
     const ph = val('phone').replace(/\D/g, '');
     if (!ph) mark('phone', 'Enter your mobile number.'); else if (ph.length < 8 || ph.length > 12) mark('phone', 'Enter a mobile number with 8 to 12 digits, like 0412 345 678.');
-    if (form.elements.namedItem('email').required && !val('email')) mark('email', 'Enter your email address, so we can reply by email.');
-    else if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) mark('email', 'Check the email address. It should look like name@example.com.');
+    if (!val('email')) mark('email', 'Enter your email address, so we can send your confirmation.');
+    else if ( !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) mark('email', 'Check the email address. It should look like name@example.com.');
     if (!bad.length) return true;
     errs.innerHTML = '<p><b>' + (bad.length === 1 ? 'One answer needs a fix:' : bad.length + ' answers need a fix:') + '</b></p><ul>' + bad.map(([n, m]) => '<li><a href="#" data-fix="' + n + '">' + esc(LABEL[n]) + ': ' + esc(m) + '</a></li>').join('') + '</ul>';
     errs.hidden = false; panel.scrollTop = 0; errs.focus({ preventScroll: true });
@@ -1857,19 +1859,54 @@ const Book = (() => {
     lines.push('Reply by: ' + (one('contact') || 'WhatsApp'));
     return lines.join('\n');
   }
+  // what the server gets: the same answers the message is written from
+  function payload() {
+    const d = saved, one = n => (d[n] || []).map(x => x.trim()).filter(Boolean).join(', ');
+    const when = one('when') === 'On a set date' && one('date') ? new Date(one('date') + 'T12:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : one('when');
+    const details = [];
+    F[cur].details.concat([ADDRESS]).forEach(([, fields]) => fields.forEach(([, name, label]) => { const v = one(name); if (v) details.push([label.replace(/\?$/, ''), v]); }));
+    return { service: one('service') || F[cur].label, suburb: one('suburb'), describe: (d.describe || [''])[0].trim(), when, name: one('name'), phone: one('phone'), email: one('email'), contact: one('contact') || 'WhatsApp', details, company_site: one('company_site') };
+  }
+  function showDone(sent, confirmed) {
+    const first = ((saved.name || [''])[0] || '').trim().split(/\s+/)[0], email = ((saved.email || [''])[0] || '').trim();
+    $('#fpState').textContent = sent ? 'Request sent' : 'Not sent yet';
+    $('#fpDoneH').textContent = sent ? 'We’ve got your request' : 'We couldn’t send it by email';
+    $('#fpLead').textContent = sent
+      ? (first ? 'Thanks, ' + first + '. ' : '') + 'Your request is with us. ' + (confirmed ? 'We’ve emailed a confirmation to ' + email + '. ' : '') + (CJ.response || 'We reply soon') + ' with a quote, or a quick question if we need more detail.'
+      : 'Something went wrong on our side, so your request has not reached us yet. Your answers are still here. Try again, or send the same request on WhatsApp.';
+    $('#fpTrack').hidden = !sent; $('#trkMail').hidden = !confirmed;
+    $('#fpAlso').textContent = sent ? 'In a hurry? You can also send the same request on WhatsApp.' : '';
+    $('#fpRetry').hidden = sent; $('#fpEdit').hidden = sent;
+    $('#fpWa').textContent = sent ? 'Also send it on WhatsApp' : 'Send it on WhatsApp instead';
+    showStep(3);
+  }
+  let sending = false;
+  async function sendQuote() {
+    if (sending) return; sending = true;
+    go.disabled = true; go.textContent = 'Sending…'; $('#fpRetry').disabled = true; $('#fpRetry').textContent = 'Sending…';
+    let sent = false, confirmed = false;
+    try {
+      if (!CJ.quoteApi) throw 0;
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+      const r = await fetch(CJ.quoteApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()), signal: ctl.signal });
+      clearTimeout(timer);
+      const j = await r.json().catch(() => ({}));
+      sent = r.ok && j.ok === true; confirmed = sent && j.confirmed !== false;
+    } catch (err) {}
+    sending = false; go.disabled = false; $('#fpRetry').disabled = false; $('#fpRetry').textContent = 'Try again';
+    window.__quoteLast = { sent, confirmed };
+    showDone(sent, confirmed);
+  }
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (step === 1) { if (!check()) return; showStep(2); setTimeout(() => { const f = body.querySelector('input'); f && f.focus({ preventScroll: true }); }, 30); return; }
     keep();
-    const msg = message(), url = waLink(msg);
+    const msg = message();
     lastMsg = msg; window.__bookLast = msg;
-    $('#fpWa').href = url; $('#fpMsg').textContent = msg; $('#fpCopied').textContent = '';
-    const first = ((saved.name || [''])[0] || '').trim().split(/\s+/)[0];
-    $('#fpLead').textContent = (first ? 'Thanks, ' + first + '. ' : '') + 'Your request is written out in WhatsApp. It is not sent yet: press send in WhatsApp to send it to us.';
-    let w = null; if (!window.__noAutoOpen) { try { w = window.open(url, '_blank', 'noopener'); } catch (err) {} }
-    $('#trkOpen').textContent = 'WhatsApp opened with the message';
-    showStep(3);
+    $('#fpWa').href = waLink(msg); $('#fpMsg').textContent = msg; $('#fpCopied').textContent = '';
+    sendQuote();
   });
+  $('#fpRetry').addEventListener('click', sendQuote);
   $('#fpCopy').addEventListener('click', () => {
     const ok = () => { $('#fpCopied').textContent = 'Copied. Paste it into a WhatsApp chat with ' + CJ.phoneLabel + '.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastMsg).then(ok, () => { $('#fpCopied').textContent = 'Copy didn’t work here. Open “See the message” and copy it by hand.'; });
