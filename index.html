@@ -33,8 +33,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
-<link rel="preload" as="image" href="tour/desktop/0001.webp" media="(min-width: 901px), (orientation: landscape)">
-<link rel="preload" as="image" href="tour/mobile/0001.webp" media="(orientation: portrait) and (max-width: 900px)">
+<link rel="preload" as="image" fetchpriority="high" href="tour/desktop/0001.webp" media="(min-width: 901px), (orientation: landscape)">
+<link rel="preload" as="image" fetchpriority="high" href="tour/mobile/0001.webp" media="(orientation: portrait) and (max-width: 900px)">
 <style>
 :root{--bg:#f4efe6;--paper:#fbf8f2;--sand:#e8dfcf;--ink:#221c16;--mid:#7b7064;--dim:#b5aa9a;--gold:#a8854a;--hair:rgba(34,28,22,.14);--serif:Inter,sans-serif;--soft:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
@@ -908,7 +908,7 @@ details.fp-msg[open] summary::before{transform:rotate(45deg)}
   <div class="tr-stage">
     <picture class="tr-poster" aria-hidden="true">
       <source media="(orientation: portrait) and (max-width: 900px)" srcset="tour/mobile/0001.webp">
-      <img src="tour/desktop/0001.webp" alt="">
+      <img src="tour/desktop/0001.webp" alt="" fetchpriority="high">
     </picture>
     <canvas class="tr-canvas" id="trCanvas" aria-hidden="true"></canvas>
     <div class="tr-blocks" id="trBlocks">
@@ -1203,22 +1203,47 @@ const Intro = (() => {
   const end = () => tour.offsetTop + Math.round(INTRO * innerHeight) + 2;
   $('#sfSkip').addEventListener('click', () => { glide(end(), .6); });
   /* the 3D hands are a bonus: no WebGL, a failed library, a model that never arrives, all fall back to a still picture */
-  const has3D = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
   function fallback(why, force) {
     if (html.classList.contains('no3d') || (window.__introReady && !force)) return;
     html.classList.add('no3d'); still.src = 'intro/hands.webp'; still.hidden = false; canvas.classList.remove('ready');
     window.__introWhy = why || 'timeout';
   }
   window.__introFail = fallback;
+  /* What draws WebGL on this device: a graphics chip, the processor pretending to be one, or nothing.
+     Without a chip every frame of the hands is drawn by the processor and the page freezes for many seconds, so those
+     devices get the still picture straight away. Opening the first WebGL context is itself slow (the browser starts its
+     graphics process), so the question is asked in a worker: the page keeps painting and answering meanwhile. */
+  const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+  const gpuKind = () => new Promise(res => {
+    const name = gl => { let r = ''; try { const e = gl.getExtension('WEBGL_debug_renderer_info'); r = String(e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch (e) {} return r; };
+    const kind = r => { window.__introGpu = r; return SOFT.test(r) ? 'software' : 'chip'; };
+    const here = () => { try { const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl'); res(gl ? kind(name(gl)) : 'none'); } catch (e) { res('none'); } };
+    try {
+      if (!window.Worker || !window.OffscreenCanvas) return here();
+      const code = 'try{var c=new OffscreenCanvas(1,1),g=c.getContext("webgl2")||c.getContext("webgl"),r="";if(g){try{var e=g.getExtension("WEBGL_debug_renderer_info");r=String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER))}catch(x){}}postMessage({ok:!!g,r:r})}catch(x){postMessage({ok:false})}';
+      const u = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })), w = new Worker(u);
+      let over = false;
+      const end = (d, late) => {
+        if (over) return; over = true; clearTimeout(tm); w.terminate(); URL.revokeObjectURL(u);
+        if (late) { window.__introGpu = 'slow to open'; return res('software'); }   // seconds just to open WebGL: it will not draw the hands smoothly either
+        d && d.ok ? res(kind(d.r)) : here();                                        // a worker without WebGL says nothing about the page: ask here
+      };
+      const tm = setTimeout(() => end(null, true), 3000);
+      w.onmessage = e => end(e.data); w.onerror = () => end();
+    } catch (e) { here(); }
+  });
   // the browser's guess of the connection is often wrong ("3g" on good wifi), so only data saver and a 2g link skip the 3D;
   // a model that really is slow to arrive still falls back to the picture by the timeout below
   const slow = (() => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g/.test(c.effectiveType || ''))); })();
   const weak = (navigator.deviceMemory || 8) <= 2;        // the cheapest phones get the still picture: it never stalls
-  if (!has3D) fallback('no-webgl'); else if (slow) fallback('slow-connection'); else if (weak) fallback('low-memory');
+  if (slow) fallback('slow-connection'); else if (weak) fallback('low-memory');
   else {
     setTimeout(() => fallback('timeout'), 9000);
+    const ready = new Promise(r => { if (document.readyState === 'loading') addEventListener('DOMContentLoaded', r, { once: true }); else r(); });
     // the 3D module only starts when it has a chance; if the library itself fails to load, the timeout above shows the still
-    addEventListener('DOMContentLoaded', () => {
+    Promise.all([gpuKind(), ready]).then(([k]) => {
+      if (k === 'none') return fallback('no-webgl');
+      if (k === 'software') return fallback('software-gl');
       const src = document.getElementById('cj3d'); if (!src) return;
       const m = document.createElement('script'); m.type = 'module'; m.textContent = src.textContent;
       m.onerror = () => fallback('library-error'); document.body.append(m);
