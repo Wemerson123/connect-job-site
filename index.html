@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
 <link rel="preload" as="image" fetchpriority="high" href="tour/desktop/0001.webp" media="(min-width: 901px), (orientation: landscape)">
 <link rel="preload" as="image" fetchpriority="high" href="tour/mobile/0001.webp" media="(orientation: portrait) and (max-width: 900px)">
+<link rel="preload" as="image" fetchpriority="high" href="intro/orb.webp" media="(max-width: 900px)">
 <style>
 :root{--bg:#f4efe6;--paper:#fbf8f2;--sand:#e8dfcf;--ink:#221c16;--mid:#7b7064;--dim:#b5aa9a;--gold:#a8854a;--hair:rgba(34,28,22,.14);--serif:Inter,sans-serif;--soft:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
@@ -1463,6 +1464,8 @@ const Tour = (() => {
   async function start() {
     if (started) return; started = true; size();
     await load(0);
+    // the first screen's own pictures come down before the film: the film is megabytes, and is only needed once the page is scrolled
+    if (document.readyState !== 'complete') await Promise.race([new Promise(r => addEventListener('load', r, { once: true })), wait(2500)]);
     const workers = save ? 3 : 4;
     for (let n = 0; n < workers; n++) (async () => {
       for (;;) {
